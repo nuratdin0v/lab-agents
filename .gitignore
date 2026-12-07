@@ -17,6 +17,7 @@ __pycache__/
 .ruff_cache/
 .coverage
 htmlcov/
+staticfiles/
 
 # IDE и ОС
 .DS_Store

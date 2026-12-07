@@ -1,0 +1,40 @@
+{% extends "quiz/base.html" %}
+
+{% block title %}Тренажёр по основам веб-разработки — этап 1{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Лабораторная работа · этап 1</p>
+    <h1>Тренажёр по основам веб-разработки</h1>
+    <p class="lead">
+      Каркас приложения запущен. Следующие шаги — темы, вопросы,
+      прохождение теста и итоговый результат.
+    </p>
+
+    <div class="status-row" aria-label="Состояние приложения">
+      <span class="status-pill status-pill--ok">Django настроен</span>
+      <span class="status-pill status-pill--ok">PostgreSQL подключён</span>
+      <span class="status-pill">Docker Compose</span>
+    </div>
+
+    <button class="button button--disabled" type="button" disabled>
+      Выбор темы появится на следующем этапе
+    </button>
+  </div>
+
+  <aside class="panel">
+    <h2>Что уже готово</h2>
+    <ul class="checklist">
+      <li>Django-проект <code>config</code></li>
+      <li>Приложение <code>quiz</code></li>
+      <li>Подключение к PostgreSQL</li>
+      <li>Адаптивная главная страница</li>
+    </ul>
+    <p class="panel-note">
+      Следующий этап: модели тем, вопросов и вариантов ответа,
+      миграции и Django Admin.
+    </p>
+  </aside>
+</section>
+{% endblock %}
