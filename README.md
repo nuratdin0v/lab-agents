@@ -8,16 +8,18 @@
 
 Выполняется этап «На 4» — первая (свободная) версия приложения.
 
-Сейчас готов **каркас**:
+Сейчас готовы **каркас и доменные модели**:
 
 - Django-проект `config`;
 - Django-приложение `quiz`;
 - подключение к PostgreSQL через переменные окружения;
 - запуск Django и PostgreSQL через Docker Compose;
-- минимальная адаптивная главная страница.
+- адаптивная главная страница;
+- модели `Topic`, `Question`, `AnswerOption`;
+- управление моделями в Django Admin с inline-валидацией вариантов.
 
-Модели вопросов, импорт данных, прохождение теста и итоговый результат появятся
-на следующих этапах. Valkey в первую версию не добавляется.
+Импорт вопросов, прохождение теста и итоговый результат появятся на следующих
+этапах. Valkey в первую версию не добавляется.
 
 ## Стек
 
@@ -69,14 +71,9 @@
 docker compose config
 docker compose exec web python manage.py check --database default
 docker compose exec web python manage.py showmigrations
+docker compose exec web python manage.py makemigrations --check --dry-run
+docker compose exec web python manage.py test quiz
 curl -I http://localhost:8000/
-```
-
-Django Admin доступен по адресу <http://localhost:8000/admin/>.
-Суперпользователя можно создать командой:
-
-```sh
-docker compose exec web python manage.py createsuperuser
 ```
 
 ## Структура
@@ -98,7 +95,12 @@ docker compose exec web python manage.py createsuperuser
 │   ├── asgi.py
 │   └── wsgi.py
 ├── quiz/
+│   ├── admin.py
 │   ├── apps.py
+│   ├── forms.py
+│   ├── models.py
+│   ├── migrations/
+│   ├── tests/
 │   ├── urls.py
 │   ├── views.py
 │   ├── static/quiz/style.css
@@ -108,6 +110,57 @@ docker compose exec web python manage.py createsuperuser
 ├── .opencode/skills/webdev-quiz-questions/
 └── docs/
 ```
+
+## Модели и Django Admin
+
+### Topic
+
+Тема вопросов.
+
+- `name` — уникальное название;
+- `slug` — уникальный slug;
+- `description` — необязательное описание;
+- `sort_order` — порядок вывода, по умолчанию `0`.
+
+### Question
+
+Вопрос, привязанный к одной теме.
+
+- `topic` — тема;
+- `external_id` — уникальный внешний идентификатор;
+- `text` — текст вопроса;
+- `explanation` — необязательное пояснение;
+- `is_active` — признак активности.
+
+### AnswerOption
+
+Вариант ответа, привязанный к вопросу.
+
+- `question` — вопрос;
+- `text` — текст варианта;
+- `is_correct` — признак правильного ответа;
+- `sort_order` — порядок отображения.
+
+### Django Admin
+
+В админке доступны темы и вопросы. Варианты ответа редактируются inline.
+
+Для каждого вопроса действует проверка:
+
+- ровно 4 варианта ответа;
+- ровно 1 правильный вариант.
+
+Проверка выполняется через inline formset. При ошибке вопрос не сохраняется.
+Удаление отдельных вариантов отключено: их можно редактировать, но нельзя
+оставить вопрос с другим количеством вариантов.
+
+Создать суперпользователя:
+
+```sh
+docker compose exec web python manage.py createsuperuser
+```
+
+После входа в <http://localhost:8000/admin/> доступны разделы «Темы» и «Вопросы».
 
 ## Остановка и сброс
 
@@ -123,11 +176,11 @@ docker compose down
 docker compose down -v
 ```
 
-## Ограничения текущего каркаса
+## Ограничения текущего этапа
 
 - Используется встроенный dev-сервер Django; для production нужен WSGI/ASGI-сервер.
-- Бизнес-моделей, импорта вопросов и прохождения теста пока нет.
-- Тесты появятся вместе с бизнес-логикой на следующих этапах.
+- Импорт JSON, прохождение теста, итоговый результат и история попыток не реализованы.
+- Есть тесты моделей и Django Admin; тесты прохождения теста появятся позже.
 
 ## Секреты
 
