@@ -1,5 +1,7 @@
 # Секреты (никогда не коммитим)
 .env
+.env.*
+!.env.example
 *.key
 
 # Мусор окружений
@@ -7,3 +9,18 @@ node_modules/
 __pycache__/
 *.pyc
 .venv/
+
+# Python/Django
+*.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# IDE и ОС
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*:Zone.Identifier
