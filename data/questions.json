@@ -5,10 +5,22 @@
       "topic": "HTML",
       "question": "Какой тег задаёт главный заголовок страницы?",
       "options": [
-        { "text": "<h1>", "correct": true },
-        { "text": "<head>", "correct": false },
-        { "text": "<title>", "correct": false },
-        { "text": "<header>", "correct": false }
+        {
+          "text": "<h1>",
+          "correct": true
+        },
+        {
+          "text": "<head>",
+          "correct": false
+        },
+        {
+          "text": "<title>",
+          "correct": false
+        },
+        {
+          "text": "<header>",
+          "correct": false
+        }
       ],
       "explanation": "<h1> — главный заголовок первого уровня."
     },
@@ -17,10 +29,22 @@
       "topic": "HTML",
       "question": "Какой атрибут задаёт адрес ссылки в теге <a>?",
       "options": [
-        { "text": "href", "correct": true },
-        { "text": "src", "correct": false },
-        { "text": "alt", "correct": false },
-        { "text": "action", "correct": false }
+        {
+          "text": "href",
+          "correct": true
+        },
+        {
+          "text": "src",
+          "correct": false
+        },
+        {
+          "text": "alt",
+          "correct": false
+        },
+        {
+          "text": "action",
+          "correct": false
+        }
       ],
       "explanation": "Атрибут href указывает целевой адрес гиперссылки."
     },
@@ -29,22 +53,454 @@
       "topic": "HTML",
       "question": "Для чего используется атрибут alt у тега <img>?",
       "options": [
-        { "text": "Для текстового описания изображения", "correct": true },
-        { "text": "Для указания ширины изображения", "correct": false },
-        { "text": "Для задания адреса изображения", "correct": false },
-        { "text": "Для выравнивания изображения по центру", "correct": false }
+        {
+          "text": "Для текстового описания изображения",
+          "correct": true
+        },
+        {
+          "text": "Для указания ширины изображения",
+          "correct": false
+        },
+        {
+          "text": "Для задания адреса изображения",
+          "correct": false
+        },
+        {
+          "text": "Для выравнивания изображения по центру",
+          "correct": false
+        }
       ],
       "explanation": "alt содержит альтернативный текст для доступности и случая, когда изображение не загрузилось."
+    },
+    {
+      "id": "html-4",
+      "topic": "HTML",
+      "question": "Какой тег связывает HTML-документ с внешней таблицей стилей CSS?",
+      "options": [
+        {
+          "text": "<link rel=\"stylesheet\" href=\"styles.css\">",
+          "correct": true
+        },
+        {
+          "text": "<style src=\"styles.css\">",
+          "correct": false
+        },
+        {
+          "text": "<css href=\"styles.css\">",
+          "correct": false
+        },
+        {
+          "text": "<script rel=\"stylesheet\" src=\"styles.css\">",
+          "correct": false
+        }
+      ],
+      "explanation": "Внешний CSS подключается тегом <link> в секции <head>, где rel=\"stylesheet\" задаёт тип связи, а href — путь к файлу."
+    },
+    {
+      "id": "html-5",
+      "topic": "HTML",
+      "question": "Какой тег используется для создания нумерованного списка?",
+      "options": [
+        {
+          "text": "<ol>",
+          "correct": true
+        },
+        {
+          "text": "<ul>",
+          "correct": false
+        },
+        {
+          "text": "<dl>",
+          "correct": false
+        },
+        {
+          "text": "<list>",
+          "correct": false
+        }
+      ],
+      "explanation": "<ol> создаёт упорядоченный (numbered) список, элементы которого оборачиваются в <li>; <ul> — маркированный список, <dl> — список описаний."
+    },
+    {
+      "id": "html-6",
+      "topic": "HTML",
+      "question": "Какой атрибут делает поле ввода обязательным для заполнения при отправке формы?",
+      "options": [
+        {
+          "text": "required",
+          "correct": true
+        },
+        {
+          "text": "validate",
+          "correct": false
+        },
+        {
+          "text": "mandatory",
+          "correct": false
+        },
+        {
+          "text": "necessary",
+          "correct": false
+        }
+      ],
+      "explanation": "Атрибут required у <input>, <textarea> или <select> запрещает отправку формы, пока поле не заполнено."
+    },
+    {
+      "id": "html-7",
+      "topic": "HTML",
+      "question": "Что задаёт атрибут method=\"post\" у тега <form>?",
+      "options": [
+        {
+          "text": "Данные отправляются в теле HTTP-запроса, а не в URL",
+          "correct": true
+        },
+        {
+          "text": "Данные отправляются в адресной строке после знака вопроса",
+          "correct": false
+        },
+        {
+          "text": "Форма отправляется только через JavaScript",
+          "correct": false
+        },
+        {
+          "text": "Данные передаются по FTP-протоколу",
+          "correct": false
+        }
+      ],
+      "explanation": "Метод POST передаёт данные формы в теле запроса, что подходит для чувствительных данных и изменений на сервере; метод GET помещает данные в URL."
+    },
+    {
+      "id": "html-8",
+      "topic": "HTML",
+      "question": "Какой тег обозначает важный фрагмент текста, который браузер обычно выделяет полужирным?",
+      "options": [
+        {
+          "text": "<strong>",
+          "correct": true
+        },
+        {
+          "text": "<em>",
+          "correct": false
+        },
+        {
+          "text": "<mark>",
+          "correct": false
+        },
+        {
+          "text": "<small>",
+          "correct": false
+        }
+      ],
+      "explanation": "<strong> указывает на высокую важность содержимого и по умолчанию отображается полужирным; <em> обозначает смысловое ударение и выводится курсивом."
+    },
+    {
+      "id": "html-9",
+      "topic": "HTML",
+      "question": "Как правильно задать комментарий в HTML?",
+      "options": [
+        {
+          "text": "<!-- комментарий -->",
+          "correct": true
+        },
+        {
+          "text": "// комментарий",
+          "correct": false
+        },
+        {
+          "text": "/* комментарий */",
+          "correct": false
+        },
+        {
+          "text": "# комментарий",
+          "correct": false
+        }
+      ],
+      "explanation": "В HTML комментарии оформляются парой <!-- и -->; содержимое между ними не отображается на странице и не исполняется браузером."
+    },
+    {
+      "id": "html-10",
+      "topic": "HTML",
+      "question": "Какой тег является обязательным корневым элементом HTML-документа?",
+      "options": [
+        {
+          "text": "<html>",
+          "correct": true
+        },
+        {
+          "text": "<body>",
+          "correct": false
+        },
+        {
+          "text": "<head>",
+          "correct": false
+        },
+        {
+          "text": "<doctype>",
+          "correct": false
+        }
+      ],
+      "explanation": "<html> — корневой элемент, внутри которого находятся <head> и <body>; <!DOCTYPE html> только объявляет тип документа и не является тегом-элементом."
+    },
+    {
+      "id": "html-11",
+      "topic": "HTML",
+      "question": "Какой атрибут тега <input> задаёт уникальное имя поля, под которым значение уходит на сервер?",
+      "options": [
+        {
+          "text": "name",
+          "correct": true
+        },
+        {
+          "text": "id",
+          "correct": false
+        },
+        {
+          "text": "value",
+          "correct": false
+        },
+        {
+          "text": "label",
+          "correct": false
+        }
+      ],
+      "explanation": "Атрибут name формирует пару «имя=значение» при отправке формы; id служит для связи с <label> и CSS/JS, но не определяет имя параметра."
+    },
+    {
+      "id": "html-12",
+      "topic": "HTML",
+      "question": "Какой тег используется для встраивания альтернативного текста и подписи к изображению как единого блока?",
+      "options": [
+        {
+          "text": "<figure>",
+          "correct": true
+        },
+        {
+          "text": "<caption>",
+          "correct": false
+        },
+        {
+          "text": "<canvas>",
+          "correct": false
+        },
+        {
+          "text": "<aside>",
+          "correct": false
+        }
+      ],
+      "explanation": "<figure> группирует изображение или другой контент вместе с необязательной подписью <figcaption>, образуя самодостаточный блок."
+    },
+    {
+      "id": "html-13",
+      "topic": "HTML",
+      "question": "Какой тип поля <input> создаёт флажок, который можно отметить независимо от других?",
+      "options": [
+        {
+          "text": "checkbox",
+          "correct": true
+        },
+        {
+          "text": "radio",
+          "correct": false
+        },
+        {
+          "text": "toggle",
+          "correct": false
+        },
+        {
+          "text": "switch",
+          "correct": false
+        }
+      ],
+      "explanation": "<input type=\"checkbox\"> создаёт независимый флажок; type=\"radio\" позволяет выбрать только один вариант в группе с одинаковым именем."
+    },
+    {
+      "id": "html-14",
+      "topic": "HTML",
+      "question": "Что делает тег <meta charset=\"UTF-8\"> в секции <head>?",
+      "options": [
+        {
+          "text": "Сообщает браузеру кодировку символов документа",
+          "correct": true
+        },
+        {
+          "text": "Устанавливает язык страницы для поисковиков",
+          "correct": false
+        },
+        {
+          "text": "Подключает внешний файл стилей",
+          "correct": false
+        },
+        {
+          "text": "Задаёт заголовок вкладки браузера",
+          "correct": false
+        }
+      ],
+      "explanation": "<meta charset=\"UTF-8\"> указывает кодировку, в которой сохранён документ, чтобы браузер правильно отображал кириллицу и другие символы. Язык задаёт атрибут lang, заголовок — тег <title>."
+    },
+    {
+      "id": "html-15",
+      "topic": "HTML",
+      "question": "Какой тег применяется для создания таблицы в HTML?",
+      "options": [
+        {
+          "text": "<table>",
+          "correct": true
+        },
+        {
+          "text": "<grid>",
+          "correct": false
+        },
+        {
+          "text": "<tabular>",
+          "correct": false
+        },
+        {
+          "text": "<sheet>",
+          "correct": false
+        }
+      ],
+      "explanation": "Таблица создаётся тегом <table>, внутри которого размещаются строки <tr> и ячейки <td> или заголовочные ячейки <th>."
+    },
+    {
+      "id": "html-16",
+      "topic": "HTML",
+      "question": "Какое значение атрибута type у кнопки предотвращает отправку формы при нажатии?",
+      "options": [
+        {
+          "text": "button",
+          "correct": true
+        },
+        {
+          "text": "submit",
+          "correct": false
+        },
+        {
+          "text": "reset",
+          "correct": false
+        },
+        {
+          "text": "form",
+          "correct": false
+        }
+      ],
+      "explanation": "У <button type=\"button\"> нет встроенного поведения отправки формы, поэтому он используется для действий через JavaScript; по умолчанию значение равно submit."
+    },
+    {
+      "id": "html-17",
+      "topic": "HTML",
+      "question": "Какой тег служит семантической обёрткой для навигационных ссылок страницы?",
+      "options": [
+        {
+          "text": "<nav>",
+          "correct": true
+        },
+        {
+          "text": "<menu>",
+          "correct": false
+        },
+        {
+          "text": "<links>",
+          "correct": false
+        },
+        {
+          "text": "<navbar>",
+          "correct": false
+        }
+      ],
+      "explanation": "<nav> обозначает блок навигации по сайту; это семантический элемент, помогающий доступности и поисковым системам понять назначение раздела."
+    },
+    {
+      "id": "html-18",
+      "topic": "HTML",
+      "question": "Какой атрибут у тега <img> задаёт адрес файла изображения?",
+      "options": [
+        {
+          "text": "src",
+          "correct": true
+        },
+        {
+          "text": "href",
+          "correct": false
+        },
+        {
+          "text": "url",
+          "correct": false
+        },
+        {
+          "text": "link",
+          "correct": false
+        }
+      ],
+      "explanation": "Атрибут src задаёт источник изображения для <img>; href используется у ссылок <a> и <link>, но не у изображений."
+    },
+    {
+      "id": "html-19",
+      "topic": "HTML",
+      "question": "Что делает тег <br>?",
+      "options": [
+        {
+          "text": "Вставляет перенос строки",
+          "correct": true
+        },
+        {
+          "text": "Создаёт горизонтальную линию",
+          "correct": false
+        },
+        {
+          "text": "Начинает новый абзац",
+          "correct": false
+        },
+        {
+          "text": "Выделяет текст полужирным",
+          "correct": false
+        }
+      ],
+      "explanation": "<br> — одиночный (void) тег, который вставляет перенос строки внутри текста, не создавая нового абзаца, в отличие от <p>."
+    },
+    {
+      "id": "html-20",
+      "topic": "HTML",
+      "question": "Какой атрибут тега <label> связывает подпись с конкретным полем формы по его id?",
+      "options": [
+        {
+          "text": "for",
+          "correct": true
+        },
+        {
+          "text": "name",
+          "correct": false
+        },
+        {
+          "text": "target",
+          "correct": false
+        },
+        {
+          "text": "bind",
+          "correct": false
+        }
+      ],
+      "explanation": "Атрибут for у <label> содержит значение id связанного поля, поэтому клик по подписи переводит фокус в это поле, что важно для доступности."
     },
     {
       "id": "css-1",
       "topic": "CSS",
       "question": "Какое свойство CSS меняет цвет текста?",
       "options": [
-        { "text": "color", "correct": true },
-        { "text": "background-color", "correct": false },
-        { "text": "font-size", "correct": false },
-        { "text": "border", "correct": false }
+        {
+          "text": "color",
+          "correct": true
+        },
+        {
+          "text": "background-color",
+          "correct": false
+        },
+        {
+          "text": "font-size",
+          "correct": false
+        },
+        {
+          "text": "border",
+          "correct": false
+        }
       ],
       "explanation": "Свойство color задаёт цвет текста."
     },
@@ -53,10 +509,22 @@
       "topic": "CSS",
       "question": "Какой селектор выбирает элемент по его id?",
       "options": [
-        { "text": "#header", "correct": true },
-        { "text": ".header", "correct": false },
-        { "text": "header", "correct": false },
-        { "text": "*header", "correct": false }
+        {
+          "text": "#header",
+          "correct": true
+        },
+        {
+          "text": ".header",
+          "correct": false
+        },
+        {
+          "text": "header",
+          "correct": false
+        },
+        {
+          "text": "*header",
+          "correct": false
+        }
       ],
       "explanation": "Символ # перед именем задаёт селектор по идентификатору."
     },
@@ -65,22 +533,454 @@
       "topic": "CSS",
       "question": "Какое значение display делает элемент блочным контейнером-флексбоксом?",
       "options": [
-        { "text": "flex", "correct": true },
-        { "text": "block", "correct": false },
-        { "text": "inline", "correct": false },
-        { "text": "none", "correct": false }
+        {
+          "text": "flex",
+          "correct": true
+        },
+        {
+          "text": "block",
+          "correct": false
+        },
+        {
+          "text": "inline",
+          "correct": false
+        },
+        {
+          "text": "none",
+          "correct": false
+        }
       ],
       "explanation": "display: flex включает флексбокс-раскладку для контейнера."
+    },
+    {
+      "id": "css-4",
+      "topic": "CSS",
+      "question": "Какое поведение задаёт свойство box-sizing: border-box?",
+      "options": [
+        {
+          "text": "Ширина и высота элемента включают padding и border",
+          "correct": true
+        },
+        {
+          "text": "Ширина и высота элемента учитывают только content, а padding и border добавляются сверху",
+          "correct": false
+        },
+        {
+          "text": "Ширина и высота элемента включают только внешние отступы margin",
+          "correct": false
+        },
+        {
+          "text": "Отключает расчёт размеров и заставляет браузер использовать авторазмер",
+          "correct": false
+        }
+      ],
+      "explanation": "При border-box заданные width и height включают content, padding и border, поэтому элемент не «раздувается» при добавлении внутренних отступов и рамок."
+    },
+    {
+      "id": "css-5",
+      "topic": "CSS",
+      "question": "Какой из селекторов имеет наибольшую специфичность?",
+      "options": [
+        {
+          "text": "#header a",
+          "correct": true
+        },
+        {
+          "text": ".nav a",
+          "correct": false
+        },
+        {
+          "text": "a:hover",
+          "correct": false
+        },
+        {
+          "text": "div",
+          "correct": false
+        }
+      ],
+      "explanation": "Селектор с id (#header) даёт более высокую специфичность, чем классы, псевдоклассы и теги, поэтому #header a переопределит остальные перечисленные варианты."
+    },
+    {
+      "id": "css-6",
+      "topic": "CSS",
+      "question": "Относительно чего позиционируется элемент с position: absolute?",
+      "options": [
+        {
+          "text": "Относительно ближайшего предка с position, отличным от static",
+          "correct": true
+        },
+        {
+          "text": "Всегда относительно окна браузера (viewport)",
+          "correct": false
+        },
+        {
+          "text": "Относительно своего непосредственного родителя независимо от его position",
+          "correct": false
+        },
+        {
+          "text": "Относительно ближайшего соседнего элемента в потоке",
+          "correct": false
+        }
+      ],
+      "explanation": "Абсолютно позиционированный элемент отсчитывает координаты от ближайшего предка, у которого position не равен static; если такого предка нет, используется начальный содержащий блок."
+    },
+    {
+      "id": "css-7",
+      "topic": "CSS",
+      "question": "Какой псевдокласс применяет стили к элементу, когда на него наведён указатель мыши?",
+      "options": [
+        {
+          "text": ":hover",
+          "correct": true
+        },
+        {
+          "text": ":focus",
+          "correct": false
+        },
+        {
+          "text": ":active",
+          "correct": false
+        },
+        {
+          "text": ":visited",
+          "correct": false
+        }
+      ],
+      "explanation": ":hover срабатывает, пока указатель находится над элементом. :focus относится к получению фокуса, :active — к моменту нажатия, :visited — к посещённым ссылкам."
+    },
+    {
+      "id": "css-8",
+      "topic": "CSS",
+      "question": "Относительно какого размера рассчитывается единица rem?",
+      "options": [
+        {
+          "text": "Размера шрифта корневого элемента (html)",
+          "correct": true
+        },
+        {
+          "text": "Размера шрифта родительского элемента",
+          "correct": false
+        },
+        {
+          "text": "Высоты строки текущего элемента",
+          "correct": false
+        },
+        {
+          "text": "Ширины окна браузера",
+          "correct": false
+        }
+      ],
+      "explanation": "rem (root em) всегда вычисляется от font-size корневого элемента, а не от родителя, поэтому удобна для единообразного масштабирования."
+    },
+    {
+      "id": "css-9",
+      "topic": "CSS",
+      "question": "Что происходит с вертикальными margin двух соседних блочных элементов, между которыми нет padding, border и контента?",
+      "options": [
+        {
+          "text": "Они схлопываются, и расстояние равно большему из двух значений",
+          "correct": true
+        },
+        {
+          "text": "Они складываются, и расстояние равно их сумме",
+          "correct": false
+        },
+        {
+          "text": "Они схлопываются, и расстояние равно меньшему из двух значений",
+          "correct": false
+        },
+        {
+          "text": "Схлопывание не происходит, каждый margin действует отдельно",
+          "correct": false
+        }
+      ],
+      "explanation": "Вертикальные margins соседних блоков схлопываются (margin collapsing), и итоговый отступ равен большему из двух значений, а не их сумме."
+    },
+    {
+      "id": "css-10",
+      "topic": "CSS",
+      "question": "Для каких элементов свойство z-index обычно оказывает эффект?",
+      "options": [
+        {
+          "text": "Для позиционированных элементов с position, отличным от static",
+          "correct": true
+        },
+        {
+          "text": "Для любого элемента независимо от его position",
+          "correct": false
+        },
+        {
+          "text": "Только для элементов с display: none",
+          "correct": false
+        },
+        {
+          "text": "Только для строчных элементов (inline)",
+          "correct": false
+        }
+      ],
+      "explanation": "z-index управляет порядком наложения в рамках контекста наложения и действует на позиционированные элементы, а также на flex- и grid-элементы, для которых z-index применим."
+    },
+    {
+      "id": "css-11",
+      "topic": "CSS",
+      "question": "Что задаёт объявление grid-template-columns: repeat(3, 1fr)?",
+      "options": [
+        {
+          "text": "Три равные по ширине колонки",
+          "correct": true
+        },
+        {
+          "text": "Три строки одинаковой высоты",
+          "correct": false
+        },
+        {
+          "text": "Одну колонку, занимающую треть ширины",
+          "correct": false
+        },
+        {
+          "text": "Три колонки фиксированной ширины 1 пиксель",
+          "correct": false
+        }
+      ],
+      "explanation": "repeat(3, 1fr) создаёт три колонки, каждая из которых получает равную долю свободного пространства благодаря единице fr."
+    },
+    {
+      "id": "css-12",
+      "topic": "CSS",
+      "question": "Как получить значение пользовательского свойства (CSS custom property) --main-color?",
+      "options": [
+        {
+          "text": "var(--main-color)",
+          "correct": true
+        },
+        {
+          "text": "$main-color",
+          "correct": false
+        },
+        {
+          "text": "@main-color",
+          "correct": false
+        },
+        {
+          "text": "custom(--main-color)",
+          "correct": false
+        }
+      ],
+      "explanation": "Пользовательские свойства читаются функцией var(), например color: var(--main-color). Символы $ и @ относятся к препроцессорам и at-правилам, а не к нативному CSS."
+    },
+    {
+      "id": "css-13",
+      "topic": "CSS",
+      "question": "Какой элемент выбирает псевдокласс :nth-child(2)?",
+      "options": [
+        {
+          "text": "Второй по порядку дочерний элемент своего родителя",
+          "correct": true
+        },
+        {
+          "text": "Второй элемент с классом .child в документе",
+          "correct": false
+        },
+        {
+          "text": "Все чётные элементы списка",
+          "correct": false
+        },
+        {
+          "text": "Второй по счёту элемент типа div",
+          "correct": false
+        }
+      ],
+      "explanation": ":nth-child(2) выбирает элемент, который является вторым ребёнком своего родителя, независимо от его типа, класса или тега."
+    },
+    {
+      "id": "css-14",
+      "topic": "CSS",
+      "question": "Для чего используется псевдоэлемент ::before?",
+      "options": [
+        {
+          "text": "Чтобы вставить сгенерированное содержимое перед содержимым элемента",
+          "correct": true
+        },
+        {
+          "text": "Чтобы применить стили к элементу до его загрузки",
+          "correct": false
+        },
+        {
+          "text": "Чтобы выбрать первый дочерний элемент",
+          "correct": false
+        },
+        {
+          "text": "Чтобы задать стили для состояния наведения",
+          "correct": false
+        }
+      ],
+      "explanation": "::before создаёт псевдоэлемент, содержимое которого (обычно через content) отображается перед реальным содержимым элемента-владельца."
+    },
+    {
+      "id": "css-15",
+      "topic": "CSS",
+      "question": "Что делает свойство overflow: hidden?",
+      "options": [
+        {
+          "text": "Обрезает содержимое, выходящее за границы элемента",
+          "correct": true
+        },
+        {
+          "text": "Всегда добавляет полосы прокрутки",
+          "correct": false
+        },
+        {
+          "text": "Переносит переполняющее содержимое на новую строку",
+          "correct": false
+        },
+        {
+          "text": "Растягивает элемент под размер содержимого",
+          "correct": false
+        }
+      ],
+      "explanation": "overflow: hidden скрывает и обрезает часть содержимого, выходящую за пределы блока, без добавления полос прокрутки."
+    },
+    {
+      "id": "css-16",
+      "topic": "CSS",
+      "question": "Что делает свойство transition?",
+      "options": [
+        {
+          "text": "Задаёт плавный переход между значениями CSS-свойств во времени",
+          "correct": true
+        },
+        {
+          "text": "Мгновенно переключает значения свойств без анимации",
+          "correct": false
+        },
+        {
+          "text": "Изменяет расположение элемента в потоке документа",
+          "correct": false
+        },
+        {
+          "text": "Задаёт последовательность дочерних элементов",
+          "correct": false
+        }
+      ],
+      "explanation": "transition описывает, какие свойства анимировать, длительность, задержку и функцию сглаживания, обеспечивая плавное изменение значений."
+    },
+    {
+      "id": "css-17",
+      "topic": "CSS",
+      "question": "Когда применяются стили внутри @media (max-width: 600px)?",
+      "options": [
+        {
+          "text": "Когда ширина области просмотра не превышает 600 пикселей",
+          "correct": true
+        },
+        {
+          "text": "Когда ширина элемента больше 600 пикселей",
+          "correct": false
+        },
+        {
+          "text": "Всегда, независимо от ширины экрана",
+          "correct": false
+        },
+        {
+          "text": "Только на устройствах с сенсорным экраном",
+          "correct": false
+        }
+      ],
+      "explanation": "Медиазапрос (max-width: 600px) истинен, пока ширина viewport меньше или равна 600px, что типично для адаптивной вёрстки под узкие экраны."
+    },
+    {
+      "id": "css-18",
+      "topic": "CSS",
+      "question": "Что делает visibility: hidden?",
+      "options": [
+        {
+          "text": "Скрывает элемент, но сохраняет занимаемое им место в макете",
+          "correct": true
+        },
+        {
+          "text": "Полностью удаляет элемент из потока документа",
+          "correct": false
+        },
+        {
+          "text": "Делает элемент прозрачным, но оставляет его кликабельным",
+          "correct": false
+        },
+        {
+          "text": "Скрывает элемент и освобождает занимаемое им место",
+          "correct": false
+        }
+      ],
+      "explanation": "visibility: hidden делает элемент невидимым, но он продолжает занимать своё место в макете; из потока его удаляет display: none."
+    },
+    {
+      "id": "css-19",
+      "topic": "CSS",
+      "question": "Какие элементы выбирает селектор div p?",
+      "options": [
+        {
+          "text": "Все элементы p, находящиеся внутри div на любой глубине",
+          "correct": true
+        },
+        {
+          "text": "Только элементы p, являющиеся прямыми дочерними элементами div",
+          "correct": false
+        },
+        {
+          "text": "Все элементы p, идущие сразу после div",
+          "correct": false
+        },
+        {
+          "text": "Все элементы div и p в документе",
+          "correct": false
+        }
+      ],
+      "explanation": "Пробел между селекторами означает потомка: div p выбирает любые p внутри div на произвольной глубине, а не только прямых детей (для них нужен >)."
+    },
+    {
+      "id": "css-20",
+      "topic": "CSS",
+      "question": "Что задаёт свойство justify-content во flex-контейнере?",
+      "options": [
+        {
+          "text": "Распределение элементов вдоль главной оси",
+          "correct": true
+        },
+        {
+          "text": "Распределение элементов вдоль поперечной оси",
+          "correct": false
+        },
+        {
+          "text": "Порядок вывода элементов",
+          "correct": false
+        },
+        {
+          "text": "Размер шрифта дочерних элементов",
+          "correct": false
+        }
+      ],
+      "explanation": "justify-content выравнивает и распределяет flex-элементы по главной оси, тогда как align-items отвечает за выравнивание по поперечной оси."
     },
     {
       "id": "http-1",
       "topic": "HTTP",
       "question": "Какой HTTP-метод обычно используется для получения данных с сервера?",
       "options": [
-        { "text": "GET", "correct": true },
-        { "text": "POST", "correct": false },
-        { "text": "DELETE", "correct": false },
-        { "text": "PUT", "correct": false }
+        {
+          "text": "GET",
+          "correct": true
+        },
+        {
+          "text": "POST",
+          "correct": false
+        },
+        {
+          "text": "DELETE",
+          "correct": false
+        },
+        {
+          "text": "PUT",
+          "correct": false
+        }
       ],
       "explanation": "Метод GET предназначен для запроса ресурса без изменения состояния."
     },
@@ -89,10 +989,22 @@
       "topic": "HTTP",
       "question": "Какой код статуса означает, что ресурс не найден?",
       "options": [
-        { "text": "404", "correct": true },
-        { "text": "200", "correct": false },
-        { "text": "301", "correct": false },
-        { "text": "500", "correct": false }
+        {
+          "text": "404",
+          "correct": true
+        },
+        {
+          "text": "200",
+          "correct": false
+        },
+        {
+          "text": "301",
+          "correct": false
+        },
+        {
+          "text": "500",
+          "correct": false
+        }
       ],
       "explanation": "404 Not Found сообщает, что запрошенный ресурс не существует."
     },
@@ -101,22 +1013,454 @@
       "topic": "HTTP",
       "question": "Для чего используется HTTPS по сравнению с HTTP?",
       "options": [
-        { "text": "Для шифрования трафика между клиентом и сервером", "correct": true },
-        { "text": "Для ускорения загрузки страниц в любом случае", "correct": false },
-        { "text": "Для сжатия изображений на сервере", "correct": false },
-        { "text": "Для хранения файлов на клиенте", "correct": false }
+        {
+          "text": "Для шифрования трафика между клиентом и сервером",
+          "correct": true
+        },
+        {
+          "text": "Для ускорения загрузки страниц в любом случае",
+          "correct": false
+        },
+        {
+          "text": "Для сжатия изображений на сервере",
+          "correct": false
+        },
+        {
+          "text": "Для хранения файлов на клиенте",
+          "correct": false
+        }
       ],
       "explanation": "HTTPS добавляет шифрование TLS, защищая передаваемые данные."
+    },
+    {
+      "id": "http-4",
+      "topic": "HTTP",
+      "question": "Что означает идемпотентность HTTP-метода?",
+      "options": [
+        {
+          "text": "Повторные одинаковые запросы дают тот же результат, что и один запрос",
+          "correct": true
+        },
+        {
+          "text": "Запрос обязательно должен передавать тело",
+          "correct": false
+        },
+        {
+          "text": "Метод можно использовать только по HTTPS",
+          "correct": false
+        },
+        {
+          "text": "Ответ на запрос всегда кэшируется браузером",
+          "correct": false
+        }
+      ],
+      "explanation": "Идемпотентный метод при многократном повторении одного и того же запроса приводит состояние ресурса к тому же результату, что и при однократном вызове; так работают, например, GET, PUT и DELETE."
+    },
+    {
+      "id": "http-5",
+      "topic": "HTTP",
+      "question": "Что сообщает клиенту код статуса 201 Created?",
+      "options": [
+        {
+          "text": "Запрос успешно выполнен и в результате создан новый ресурс",
+          "correct": true
+        },
+        {
+          "text": "Клиент не авторизован для доступа к ресурсу",
+          "correct": false
+        },
+        {
+          "text": "Запрошенный ресурс был окончательно удалён",
+          "correct": false
+        },
+        {
+          "text": "Сервер не смог обработать синтаксис запроса",
+          "correct": false
+        }
+      ],
+      "explanation": "Код 201 Created возвращается после успешного создания ресурса, обычно в ответ на POST или PUT, и часто сопровождается заголовком Location с адресом нового ресурса."
+    },
+    {
+      "id": "http-6",
+      "topic": "HTTP",
+      "question": "Чем код 301 Moved Permanently отличается от 302 Found?",
+      "options": [
+        {
+          "text": "301 означает постоянный перенос ресурса, а 302 — временный",
+          "correct": true
+        },
+        {
+          "text": "301 означает временный перенос, а 302 — постоянный",
+          "correct": false
+        },
+        {
+          "text": "301 сообщает об ошибке сервера, а 302 — об ошибке клиента",
+          "correct": false
+        },
+        {
+          "text": "Оба кода означают одно и то же и различаются только телом ответа",
+          "correct": false
+        }
+      ],
+      "explanation": "301 указывает на постоянный новый адрес ресурса, и клиенты могут обновлять ссылки и кэш, тогда как 302 говорит о временном перенаправлении, которое может измениться."
+    },
+    {
+      "id": "http-7",
+      "topic": "HTTP",
+      "question": "Зачем в HTTP используется заголовок Content-Type?",
+      "options": [
+        {
+          "text": "Он указывает тип данных (MIME-тип) в теле сообщения",
+          "correct": true
+        },
+        {
+          "text": "Он задаёт срок жизни cookies на клиенте",
+          "correct": false
+        },
+        {
+          "text": "Он перечисляет поддерживаемые сервером методы",
+          "correct": false
+        },
+        {
+          "text": "Он хранит IP-адрес клиента для логирования",
+          "correct": false
+        }
+      ],
+      "explanation": "Content-Type сообщает получателю, как интерпретировать тело сообщения, например application/json, text/html или image/png, что позволяет правильно распарсить данные."
+    },
+    {
+      "id": "http-8",
+      "topic": "HTTP",
+      "question": "Что означает код статуса 403 Forbidden?",
+      "options": [
+        {
+          "text": "Сервер понял запрос, но отказывается его выполнять из-за недостатка прав",
+          "correct": true
+        },
+        {
+          "text": "Клиент не указал учётные данные, поэтому нужна аутентификация",
+          "correct": false
+        },
+        {
+          "text": "Запрошенный ресурс перемещён на новый постоянный адрес",
+          "correct": false
+        },
+        {
+          "text": "Сервер временно перегружен и не может обработать запрос",
+          "correct": false
+        }
+      ],
+      "explanation": "403 Forbidden означает, что сервер распознал запрос, но доступ запрещён; в отличие от 401, повторная аутентификация с теми же данными обычно не поможет."
+    },
+    {
+      "id": "http-9",
+      "topic": "HTTP",
+      "question": "Какой код статуса сигнализирует о внутренней ошибке сервера?",
+      "options": [
+        {
+          "text": "500 Internal Server Error",
+          "correct": true
+        },
+        {
+          "text": "404 Not Found",
+          "correct": false
+        },
+        {
+          "text": "302 Found",
+          "correct": false
+        },
+        {
+          "text": "400 Bad Request",
+          "correct": false
+        }
+      ],
+      "explanation": "500 Internal Server Error означает, что сервер столкнулся с непредвиденным условием и не смог выполнить запрос, хотя сам запрос был корректен."
+    },
+    {
+      "id": "http-10",
+      "topic": "HTTP",
+      "question": "В чём ключевое отличие PUT от POST?",
+      "options": [
+        {
+          "text": "PUT заменяет или создаёт ресурс по указанному URI и идемпотентен, а POST обычно создаёт ресурс и не идемпотентен",
+          "correct": true
+        },
+        {
+          "text": "PUT передаёт данные только в URL, а POST — только в заголовках",
+          "correct": false
+        },
+        {
+          "text": "PUT используется исключительно для удаления, а POST — для чтения",
+          "correct": false
+        },
+        {
+          "text": "POST всегда безопаснее PUT, потому что шифрует тело запроса",
+          "correct": false
+        }
+      ],
+      "explanation": "PUT помещает представление ресурса по известному URI, поэтому повторный вызов даёт тот же результат; POST отправляет данные на обработку и при повторе может создать несколько ресурсов или выполнить действие несколько раз."
+    },
+    {
+      "id": "http-11",
+      "topic": "HTTP",
+      "question": "Что означает код 204 No Content?",
+      "options": [
+        {
+          "text": "Запрос успешно выполнен, но тело ответа отсутствует",
+          "correct": true
+        },
+        {
+          "text": "Ресурс не найден на сервере",
+          "correct": false
+        },
+        {
+          "text": "Сервер требует аутентификации клиента",
+          "correct": false
+        },
+        {
+          "text": "Клиент превысил лимит запросов",
+          "correct": false
+        }
+      ],
+      "explanation": "204 No Content сообщает об успешном выполнении без тела ответа; его часто возвращают после DELETE или PUT, когда клиенту не нужно передавать новые данные."
+    },
+    {
+      "id": "http-12",
+      "topic": "HTTP",
+      "question": "Какой заголовок ответа сервер использует, чтобы передать cookie клиенту?",
+      "options": [
+        {
+          "text": "Set-Cookie",
+          "correct": true
+        },
+        {
+          "text": "Content-Length",
+          "correct": false
+        },
+        {
+          "text": "Accept-Encoding",
+          "correct": false
+        },
+        {
+          "text": "Referer",
+          "correct": false
+        }
+      ],
+      "explanation": "Set-Cookie в ответе сервера задаёт cookie, которую клиент сохранит и будет автоматически отправлять обратно в заголовке Cookie при последующих запросах."
+    },
+    {
+      "id": "http-13",
+      "topic": "HTTP",
+      "question": "Что объединяет все коды статуса класса 3xx?",
+      "options": [
+        {
+          "text": "Они указывают на перенаправление и требуют дополнительных действий для завершения запроса",
+          "correct": true
+        },
+        {
+          "text": "Они сообщают об успешной обработке без тела ответа",
+          "correct": false
+        },
+        {
+          "text": "Они означают ошибки на стороне клиента",
+          "correct": false
+        },
+        {
+          "text": "Они означают внутренние ошибки сервера",
+          "correct": false
+        }
+      ],
+      "explanation": "Коды 3xx описывают перенаправления: клиент получает новый адрес или условие, после которого нужно повторить запрос, например 301, 302, 304 или 307."
+    },
+    {
+      "id": "http-14",
+      "topic": "HTTP",
+      "question": "Для чего служит заголовок Cache-Control?",
+      "options": [
+        {
+          "text": "Он задаёт правила кэширования ответа для браузеров и прокси",
+          "correct": true
+        },
+        {
+          "text": "Он шифрует тело запроса при передаче",
+          "correct": false
+        },
+        {
+          "text": "Он определяет метод аутентификации пользователя",
+          "correct": false
+        },
+        {
+          "text": "Он перечисляет cookies, установленные сервером",
+          "correct": false
+        }
+      ],
+      "explanation": "Cache-Control управляет кэшированием: директивами вроде no-store, no-cache, max-age и public задаётся, можно ли и как долго хранить ответ в кэше."
+    },
+    {
+      "id": "http-15",
+      "topic": "HTTP",
+      "question": "Что означает код 400 Bad Request?",
+      "options": [
+        {
+          "text": "Сервер не может обработать запрос из-за синтаксической ошибки или некорректных данных",
+          "correct": true
+        },
+        {
+          "text": "Сервер успешно создал новый ресурс",
+          "correct": false
+        },
+        {
+          "text": "Сервер перенаправил клиента на другой адрес",
+          "correct": false
+        },
+        {
+          "text": "Клиенту запрещён доступ к ресурсу из-за прав",
+          "correct": false
+        }
+      ],
+      "explanation": "400 Bad Request возвращается, когда запрос сформирован неверно: например, с ошибкой в синтаксисе, некорректными параметрами или недопустимым телом."
+    },
+    {
+      "id": "http-16",
+      "topic": "HTTP",
+      "question": "Что означает, что протокол HTTP является stateless?",
+      "options": [
+        {
+          "text": "Сервер по умолчанию не хранит состояние между отдельными запросами клиента",
+          "correct": true
+        },
+        {
+          "text": "Соединение всегда закрывается без передачи данных",
+          "correct": false
+        },
+        {
+          "text": "Запросы нельзя кэшировать на промежуточных серверах",
+          "correct": false
+        },
+        {
+          "text": "Протокол не поддерживает передачу заголовков",
+          "correct": false
+        }
+      ],
+      "explanation": "Stateless означает, что каждый HTTP-запрос независим и сервер не обязан помнить предыдущие обращения; состояние реализуют отдельно, например через cookies и сессии."
+    },
+    {
+      "id": "http-17",
+      "topic": "HTTP",
+      "question": "Для чего предназначен HTTP-метод DELETE?",
+      "options": [
+        {
+          "text": "Для запроса на удаление указанного ресурса на сервере",
+          "correct": true
+        },
+        {
+          "text": "Для создания нового ресурса с телом запроса",
+          "correct": false
+        },
+        {
+          "text": "Для получения заголовков ресурса без тела",
+          "correct": false
+        },
+        {
+          "text": "Для частичного обновления существующего ресурса",
+          "correct": false
+        }
+      ],
+      "explanation": "DELETE запрашивает удаление ресурса, идентифицированного URI; метод идемпотентен, так как повторное удаление не меняет итоговое состояние."
+    },
+    {
+      "id": "http-18",
+      "topic": "HTTP",
+      "question": "Какую роль играет заголовок Accept в HTTP-запросе?",
+      "options": [
+        {
+          "text": "Он сообщает серверу, какие типы содержимого клиент готов принять",
+          "correct": true
+        },
+        {
+          "text": "Он задаёт пароль для доступа к защищённому ресурсу",
+          "correct": false
+        },
+        {
+          "text": "Он указывает размер тела запроса в байтах",
+          "correct": false
+        },
+        {
+          "text": "Он определяет, какой cookie отправить на сервер",
+          "correct": false
+        }
+      ],
+      "explanation": "Accept участвует в согласовании содержимого: клиент перечисляет предпочитаемые MIME-типы, например application/json, и сервер выбирает подходящее представление ответа."
+    },
+    {
+      "id": "http-19",
+      "topic": "HTTP",
+      "question": "Что означает код статуса 429 Too Many Requests?",
+      "options": [
+        {
+          "text": "Клиент отправил слишком много запросов за определённый промежуток времени",
+          "correct": true
+        },
+        {
+          "text": "Сервер не нашёл запрошенный ресурс",
+          "correct": false
+        },
+        {
+          "text": "Клиент не предоставил корректные учётные данные",
+          "correct": false
+        },
+        {
+          "text": "Запрос перенаправлен на другой сервер",
+          "correct": false
+        }
+      ],
+      "explanation": "429 Too Many Requests используется при ограничении частоты обращений (rate limiting); обычно ответ содержит заголовок Retry-After с указанием, когда можно повторить запрос."
+    },
+    {
+      "id": "http-20",
+      "topic": "HTTP",
+      "question": "Что означает код 503 Service Unavailable?",
+      "options": [
+        {
+          "text": "Сервер временно не может обработать запрос, например из-за перегрузки или обслуживания",
+          "correct": true
+        },
+        {
+          "text": "Запрошенный ресурс окончательно удалён с сервера",
+          "correct": false
+        },
+        {
+          "text": "Запрос содержит синтаксическую ошибку",
+          "correct": false
+        },
+        {
+          "text": "Клиенту запрещён доступ к ресурсу по правам",
+          "correct": false
+        }
+      ],
+      "explanation": "503 Service Unavailable говорит о временной недоступности сервера из-за перегрузки или технических работ; ответ часто содержит Retry-After, указывающий, когда стоит повторить попытку."
     },
     {
       "id": "javascript-1",
       "topic": "JavaScript",
       "question": "Какой оператор используется для строгого сравнения без приведения типов?",
       "options": [
-        { "text": "===", "correct": true },
-        { "text": "==", "correct": false },
-        { "text": "=", "correct": false },
-        { "text": "!=", "correct": false }
+        {
+          "text": "===",
+          "correct": true
+        },
+        {
+          "text": "==",
+          "correct": false
+        },
+        {
+          "text": "=",
+          "correct": false
+        },
+        {
+          "text": "!=",
+          "correct": false
+        }
       ],
       "explanation": "Оператор === сравнивает значение и тип без приведения типов."
     },
@@ -125,10 +1469,22 @@
       "topic": "JavaScript",
       "question": "Какое ключевое слово объявляет переменную с блочной областью видимости?",
       "options": [
-        { "text": "let", "correct": true },
-        { "text": "var", "correct": false },
-        { "text": "function", "correct": false },
-        { "text": "const", "correct": false }
+        {
+          "text": "let",
+          "correct": true
+        },
+        {
+          "text": "var",
+          "correct": false
+        },
+        {
+          "text": "function",
+          "correct": false
+        },
+        {
+          "text": "const",
+          "correct": false
+        }
       ],
       "explanation": "let имеет блочную область видимости; const тоже, но для констант."
     },
@@ -137,22 +1493,454 @@
       "topic": "JavaScript",
       "question": "Что возвращает метод Array.prototype.map?",
       "options": [
-        { "text": "Новый массив с результатами вызова функции", "correct": true },
-        { "text": "Первый подходящий элемент массива", "correct": false },
-        { "text": "Логическое значение true или false", "correct": false },
-        { "text": "Исходный массив без изменений", "correct": false }
+        {
+          "text": "Новый массив с результатами вызова функции",
+          "correct": true
+        },
+        {
+          "text": "Первый подходящий элемент массива",
+          "correct": false
+        },
+        {
+          "text": "Логическое значение true или false",
+          "correct": false
+        },
+        {
+          "text": "Исходный массив без изменений",
+          "correct": false
+        }
       ],
       "explanation": "map создаёт новый массив, применяя функцию к каждому элементу."
+    },
+    {
+      "id": "javascript-4",
+      "topic": "JavaScript",
+      "question": "Что возвращает выражение typeof null?",
+      "options": [
+        {
+          "text": "\"object\"",
+          "correct": true
+        },
+        {
+          "text": "\"null\"",
+          "correct": false
+        },
+        {
+          "text": "\"undefined\"",
+          "correct": false
+        },
+        {
+          "text": "\"boolean\"",
+          "correct": false
+        }
+      ],
+      "explanation": "Это историческая особенность JavaScript: несмотря на то что null является примитивом, typeof null возвращает \"object\". Поэтому для проверки на null используют строгое сравнение value === null."
+    },
+    {
+      "id": "javascript-5",
+      "topic": "JavaScript",
+      "question": "Что возвращает метод Array.prototype.filter?",
+      "options": [
+        {
+          "text": "Новый массив из элементов, для которых callback вернул истинное значение",
+          "correct": true
+        },
+        {
+          "text": "Первый подходящий элемент массива",
+          "correct": false
+        },
+        {
+          "text": "Исходный массив, изменённый на месте",
+          "correct": false
+        },
+        {
+          "text": "Логическое значение, указывающее, есть ли подходящий элемент",
+          "correct": false
+        }
+      ],
+      "explanation": "filter не изменяет исходный массив, а создаёт новый, включая в него только те элементы, для которых переданный callback вернул истинное значение. Длина результата может быть меньше исходной."
+    },
+    {
+      "id": "javascript-6",
+      "topic": "JavaScript",
+      "question": "Что такое замыкание (closure) в JavaScript?",
+      "options": [
+        {
+          "text": "Функция, сохраняющая доступ к переменным своей лексической области даже после завершения внешней функции",
+          "correct": true
+        },
+        {
+          "text": "Способ закрыть браузерное окно из скрипта",
+          "correct": false
+        },
+        {
+          "text": "Блокировка изменения объекта через Object.freeze",
+          "correct": false
+        },
+        {
+          "text": "Механизм наследования между классами",
+          "correct": false
+        }
+      ],
+      "explanation": "Замыкание возникает, когда внутренняя функция продолжает ссылаться на переменные внешней функции после того, как внешняя функция завершила выполнение. Это позволяет создавать приватное состояние и фабрики функций."
+    },
+    {
+      "id": "javascript-7",
+      "topic": "JavaScript",
+      "question": "Как ведёт себя Promise.all, если хотя бы один из переданных промисов завершится с ошибкой?",
+      "options": [
+        {
+          "text": "Возвращённый промис тоже завершится с этой ошибкой",
+          "correct": true
+        },
+        {
+          "text": "Ошибка игнорируется, вернутся только успешные результаты",
+          "correct": false
+        },
+        {
+          "text": "Вернётся массив без ошибочного промиса",
+          "correct": false
+        },
+        {
+          "text": "Промис будет ждать все остальные и затем вернуть успешные",
+          "correct": false
+        }
+      ],
+      "explanation": "Promise.all переходит в состояние rejected сразу, как только отклоняется любой из переданных промисов, с причиной первого отказа. Дождаться всех результатов независимо от ошибок позволяет Promise.allSettled."
+    },
+    {
+      "id": "javascript-8",
+      "topic": "JavaScript",
+      "question": "Как определяется this внутри стрелочной функции?",
+      "options": [
+        {
+          "text": "Лексически: берётся из окружающего контекста на момент создания функции",
+          "correct": true
+        },
+        {
+          "text": "Всегда указывает на глобальный объект",
+          "correct": false
+        },
+        {
+          "text": "Всегда равно undefined",
+          "correct": false
+        },
+        {
+          "text": "Указывает на саму стрелочную функцию",
+          "correct": false
+        }
+      ],
+      "explanation": "Стрелочные функции не имеют собственного this. Они захватывают this из внешней лексической области, поэтому их нельзя перепривязать через call, apply или bind."
+    },
+    {
+      "id": "javascript-9",
+      "topic": "JavaScript",
+      "question": "Что делает метод Array.prototype.reduce?",
+      "options": [
+        {
+          "text": "Сворачивает массив в одно значение, последовательно применяя callback к аккумулятору и текущему элементу",
+          "correct": true
+        },
+        {
+          "text": "Отбирает элементы по условию в новый массив",
+          "correct": false
+        },
+        {
+          "text": "Создаёт новый массив той же длины с преобразованными элементами",
+          "correct": false
+        },
+        {
+          "text": "Сортирует массив по возрастанию",
+          "correct": false
+        }
+      ],
+      "explanation": "reduce проходит по массиву, накапливая результат в аккумуляторе. Callback получает аккумулятор и текущий элемент, а необязательный второй аргумент задаёт начальное значение аккумулятора."
+    },
+    {
+      "id": "javascript-10",
+      "topic": "JavaScript",
+      "question": "Какое выражение корректно проверяет, что значение является именно NaN?",
+      "options": [
+        {
+          "text": "Number.isNaN(value)",
+          "correct": true
+        },
+        {
+          "text": "value === NaN",
+          "correct": false
+        },
+        {
+          "text": "value == NaN",
+          "correct": false
+        },
+        {
+          "text": "typeof value === \"nan\"",
+          "correct": false
+        }
+      ],
+      "explanation": "NaN не равно самому себе, поэтому сравнения value === NaN и value == NaN всегда дают false. Number.isNaN проверяет именно значение NaN без приведения типов, в отличие от глобального isNaN."
+    },
+    {
+      "id": "javascript-11",
+      "topic": "JavaScript",
+      "question": "В чём суть делегирования событий (event delegation)?",
+      "options": [
+        {
+          "text": "Обработчик вешается на общего родителя и обрабатывает события дочерних элементов благодаря всплытию",
+          "correct": true
+        },
+        {
+          "text": "На каждый дочерний элемент назначается отдельный обработчик",
+          "correct": false
+        },
+        {
+          "text": "События отменяются с помощью preventDefault",
+          "correct": false
+        },
+        {
+          "text": "Обработчики срабатывают только в фазе захвата",
+          "correct": false
+        }
+      ],
+      "explanation": "При делегировании один обработчик на контейнере перехватывает всплывающие события потомков, что экономит ресурсы и работает для динамически добавленных элементов. Определить источник события можно через event.target."
+    },
+    {
+      "id": "javascript-12",
+      "topic": "JavaScript",
+      "question": "Как JSON.stringify обрабатывает свойство объекта со значением undefined?",
+      "options": [
+        {
+          "text": "Свойство пропускается и не попадает в результирующую строку",
+          "correct": true
+        },
+        {
+          "text": "Значение записывается как null",
+          "correct": false
+        },
+        {
+          "text": "Значение записывается как строка \"undefined\"",
+          "correct": false
+        },
+        {
+          "text": "Выбрасывается исключение",
+          "correct": false
+        }
+      ],
+      "explanation": "В объектах свойства со значением undefined, а также функции и символы опускаются при сериализации. При этом в массивах такие значения заменяются на null."
+    },
+    {
+      "id": "javascript-13",
+      "topic": "JavaScript",
+      "question": "Как ведёт себя переменная, объявленная через var, при поднятии (hoisting)?",
+      "options": [
+        {
+          "text": "Объявление поднимается, и до присваивания переменная равна undefined",
+          "correct": true
+        },
+        {
+          "text": "Переменная недоступна до строки объявления (временная мёртвая зона)",
+          "correct": false
+        },
+        {
+          "text": "Переменная сразу получает значение из первой строки присваивания",
+          "correct": false
+        },
+        {
+          "text": "Объявление не поднимается вовсе",
+          "correct": false
+        }
+      ],
+      "explanation": "Объявления var поднимаются в начало функции или глобальной области и инициализируются значением undefined. Обращение к переменной до её объявления даёт undefined, а не ошибку, в отличие от let и const с их временной мёртвой зоной."
+    },
+    {
+      "id": "javascript-14",
+      "topic": "JavaScript",
+      "question": "Что возвращает выражение typeof []?",
+      "options": [
+        {
+          "text": "\"object\"",
+          "correct": true
+        },
+        {
+          "text": "\"array\"",
+          "correct": false
+        },
+        {
+          "text": "\"list\"",
+          "correct": false
+        },
+        {
+          "text": "\"undefined\"",
+          "correct": false
+        }
+      ],
+      "explanation": "Массивы в JavaScript являются объектами, поэтому typeof [] возвращает \"object\". Для надёжного определения массива используют Array.isArray, который корректно отличает массив от других объектов."
+    },
+    {
+      "id": "javascript-15",
+      "topic": "JavaScript",
+      "question": "Что делает Object.freeze(obj)?",
+      "options": [
+        {
+          "text": "Запрещает добавление, удаление и изменение собственных свойств объекта",
+          "correct": true
+        },
+        {
+          "text": "Создаёт глубокую копию объекта",
+          "correct": false
+        },
+        {
+          "text": "Делает объект итерируемым",
+          "correct": false
+        },
+        {
+          "text": "Замораживает только вложенные объекты",
+          "correct": false
+        }
+      ],
+      "explanation": "Object.freeze делает объект неизменяемым: новые свойства не добавляются, существующие нельзя удалить или переопределить. При этом заморозка поверхностная — вложенные объекты остаются изменяемыми."
+    },
+    {
+      "id": "javascript-16",
+      "topic": "JavaScript",
+      "question": "Что происходит при вызове setTimeout(fn, 0)?",
+      "options": [
+        {
+          "text": "fn выполнится после завершения текущего синхронного кода",
+          "correct": true
+        },
+        {
+          "text": "fn выполнится немедленно до остального кода",
+          "correct": false
+        },
+        {
+          "text": "fn выполнится в отдельном потоке параллельно с текущим кодом",
+          "correct": false
+        },
+        {
+          "text": "fn не выполнится вовсе",
+          "correct": false
+        }
+      ],
+      "explanation": "Даже с задержкой 0 callback попадает в очередь задач (макрозадач) и вызывается только после того, как текущий синхронный код завершится и стек вызовов освободится. Нулевая задержка не означает немедленный вызов."
+    },
+    {
+      "id": "javascript-17",
+      "topic": "JavaScript",
+      "question": "Что делает оператор расширения (spread) в выражении [...arr]?",
+      "options": [
+        {
+          "text": "Создаёт новый массив, копируя в него элементы arr",
+          "correct": true
+        },
+        {
+          "text": "Создаёт ещё одну ссылку на тот же массив arr",
+          "correct": false
+        },
+        {
+          "text": "Преобразует массив в строку",
+          "correct": false
+        },
+        {
+          "text": "Удаляет все элементы из arr",
+          "correct": false
+        }
+      ],
+      "explanation": "Spread разворачивает итерируемый объект в отдельные элементы, поэтому [...arr] создаёт новый массив. Это поверхностная копия: сами элементы копируются по ссылке, а вложенные объекты остаются общими."
+    },
+    {
+      "id": "javascript-18",
+      "topic": "JavaScript",
+      "question": "Что позволяет деструктуризация const { name, age } = user?",
+      "options": [
+        {
+          "text": "Извлечь свойства name и age объекта user в отдельные переменные",
+          "correct": true
+        },
+        {
+          "text": "Создать новый объект с полями name и age",
+          "correct": false
+        },
+        {
+          "text": "Удалить поля name и age из объекта user",
+          "correct": false
+        },
+        {
+          "text": "Преобразовать объект user в массив",
+          "correct": false
+        }
+      ],
+      "explanation": "Деструктуризация объекта извлекает значения одноимённых свойств в переменные name и age. Исходный объект при этом не изменяется, а недостающие свойства дают undefined, если не задано значение по умолчанию."
+    },
+    {
+      "id": "javascript-19",
+      "topic": "JavaScript",
+      "question": "Какие состояния предусмотрены у промиса (Promise)?",
+      "options": [
+        {
+          "text": "pending, fulfilled, rejected",
+          "correct": true
+        },
+        {
+          "text": "start, run, stop",
+          "correct": false
+        },
+        {
+          "text": "open, close, error",
+          "correct": false
+        },
+        {
+          "text": "new, active, done",
+          "correct": false
+        }
+      ],
+      "explanation": "Промис находится в одном из трёх состояний: pending (ожидание), fulfilled (успешно выполнен) или rejected (отклонён). Переход из pending происходит один раз и необратим, после чего состояние уже не меняется."
+    },
+    {
+      "id": "javascript-20",
+      "topic": "JavaScript",
+      "question": "Что делает опция { once: true } при вызове addEventListener?",
+      "options": [
+        {
+          "text": "Автоматически удаляет обработчик после первого срабатывания",
+          "correct": true
+        },
+        {
+          "text": "Заставляет обработчик срабатывать только в фазе захвата",
+          "correct": false
+        },
+        {
+          "text": "Запрещает событию всплывать к родителям",
+          "correct": false
+        },
+        {
+          "text": "Выполняет обработчик синхронно до остальных слушателей",
+          "correct": false
+        }
+      ],
+      "explanation": "Флаг once указывает, что слушатель будет вызван не более одного раза, после чего браузер сам его удалит. Это удобно для одноразовых действий без ручного вызова removeEventListener."
     },
     {
       "id": "git-1",
       "topic": "Git",
       "question": "Какая команда создаёт новый коммит из подготовленных изменений?",
       "options": [
-        { "text": "git commit", "correct": true },
-        { "text": "git add", "correct": false },
-        { "text": "git push", "correct": false },
-        { "text": "git pull", "correct": false }
+        {
+          "text": "git commit",
+          "correct": true
+        },
+        {
+          "text": "git add",
+          "correct": false
+        },
+        {
+          "text": "git push",
+          "correct": false
+        },
+        {
+          "text": "git pull",
+          "correct": false
+        }
       ],
       "explanation": "git commit фиксирует проиндексированные изменения в репозитории."
     },
@@ -161,10 +1949,22 @@
       "topic": "Git",
       "question": "Что делает команда git clone?",
       "options": [
-        { "text": "Создаёт локальную копию удалённого репозитория", "correct": true },
-        { "text": "Удаляет локальный репозиторий", "correct": false },
-        { "text": "Создаёт новую ветку без истории", "correct": false },
-        { "text": "Отменяет последний коммит", "correct": false }
+        {
+          "text": "Создаёт локальную копию удалённого репозитория",
+          "correct": true
+        },
+        {
+          "text": "Удаляет локальный репозиторий",
+          "correct": false
+        },
+        {
+          "text": "Создаёт новую ветку без истории",
+          "correct": false
+        },
+        {
+          "text": "Отменяет последний коммит",
+          "correct": false
+        }
       ],
       "explanation": "git clone копирует удалённый репозиторий вместе с историей."
     },
@@ -173,22 +1973,454 @@
       "topic": "Git",
       "question": "Какая команда показывает состояние рабочей директории и индекса?",
       "options": [
-        { "text": "git status", "correct": true },
-        { "text": "git log", "correct": false },
-        { "text": "git diff", "correct": false },
-        { "text": "git branch", "correct": false }
+        {
+          "text": "git status",
+          "correct": true
+        },
+        {
+          "text": "git log",
+          "correct": false
+        },
+        {
+          "text": "git diff",
+          "correct": false
+        },
+        {
+          "text": "git branch",
+          "correct": false
+        }
       ],
       "explanation": "git status отображает изменённые, добавленные и неотслеживаемые файлы."
+    },
+    {
+      "id": "git-4",
+      "topic": "Git",
+      "question": "Чем отличается команда git fetch от git pull?",
+      "options": [
+        {
+          "text": "git fetch только загружает изменения из удалённого репозитория, не сливая их с текущей веткой, а git pull загружает и сразу выполняет слияние",
+          "correct": true
+        },
+        {
+          "text": "git fetch удаляет локальные коммиты, а git pull восстанавливает их",
+          "correct": false
+        },
+        {
+          "text": "git fetch работает только с тегами, а git pull — только с ветками",
+          "correct": false
+        },
+        {
+          "text": "Между ними нет разницы, это полные синонимы",
+          "correct": false
+        }
+      ],
+      "explanation": "git fetch обновляет удалённые ветки, но не трогает рабочую копию и текущую ветку. git pull является комбинацией fetch и последующего merge (или rebase)."
+    },
+    {
+      "id": "git-5",
+      "topic": "Git",
+      "question": "Что делает команда git stash?",
+      "options": [
+        {
+          "text": "Временно сохраняет незакоммиченные изменения, возвращая рабочую директорию к состоянию последнего коммита",
+          "correct": true
+        },
+        {
+          "text": "Удаляет все ветки, кроме текущей",
+          "correct": false
+        },
+        {
+          "text": "Создаёт новый удалённый репозиторий",
+          "correct": false
+        },
+        {
+          "text": "Отправляет коммиты на удалённый сервер",
+          "correct": false
+        }
+      ],
+      "explanation": "git stash откладывает незакоммиченные изменения в отдельное хранилище и очищает рабочую директорию, чтобы можно было переключиться на другую задачу. Вернуть изменения можно через git stash pop или git stash apply."
+    },
+    {
+      "id": "git-6",
+      "topic": "Git",
+      "question": "Какой командой можно посмотреть историю коммитов в сокращённом виде в одну строку на коммит?",
+      "options": [
+        {
+          "text": "git log --oneline",
+          "correct": true
+        },
+        {
+          "text": "git status --short",
+          "correct": false
+        },
+        {
+          "text": "git diff --stat",
+          "correct": false
+        },
+        {
+          "text": "git show --compact",
+          "correct": false
+        }
+      ],
+      "explanation": "git log --oneline выводит каждый коммит одной строкой с сокращённым хешем и сообщением, что удобно для быстрого просмотра истории."
+    },
+    {
+      "id": "git-7",
+      "topic": "Git",
+      "question": "Для чего используется файл .gitignore?",
+      "options": [
+        {
+          "text": "Он перечисляет шаблоны файлов и каталогов, которые Git должен игнорировать и не отслеживать",
+          "correct": true
+        },
+        {
+          "text": "Он хранит список всех авторов репозитория",
+          "correct": false
+        },
+        {
+          "text": "Он задаёт права доступа к удалённому репозиторию",
+          "correct": false
+        },
+        {
+          "text": "Он автоматически коммитит изменения раз в сутки",
+          "correct": false
+        }
+      ],
+      "explanation": ".gitignore задаёт шаблоны путей, которые Git не будет включать в индекс, например сгенерированные файлы, зависимости и секреты. Уже отслеживаемые файлы правило не отменяет."
+    },
+    {
+      "id": "git-8",
+      "topic": "Git",
+      "question": "Что делает команда git branch feature?",
+      "options": [
+        {
+          "text": "Создаёт новую ветку feature, не переключаясь на неё",
+          "correct": true
+        },
+        {
+          "text": "Создаёт ветку feature и сразу переключается на неё",
+          "correct": false
+        },
+        {
+          "text": "Удаляет ветку feature",
+          "correct": false
+        },
+        {
+          "text": "Переименовывает текущую ветку в feature",
+          "correct": false
+        }
+      ],
+      "explanation": "git branch feature только создаёт указатель на новую ветку от текущего коммита. Для переключения нужна отдельная команда git switch feature или git checkout feature."
+    },
+    {
+      "id": "git-9",
+      "topic": "Git",
+      "question": "Какая команда переключает на существующую ветку feature в современных версиях Git?",
+      "options": [
+        {
+          "text": "git switch feature",
+          "correct": true
+        },
+        {
+          "text": "git branch feature",
+          "correct": false
+        },
+        {
+          "text": "git merge feature",
+          "correct": false
+        },
+        {
+          "text": "git remote feature",
+          "correct": false
+        }
+      ],
+      "explanation": "git switch предназначен именно для переключения между ветками. git branch только создаёт ветку, git merge сливает её, а git remote управляет удалёнными репозиториями."
+    },
+    {
+      "id": "git-10",
+      "topic": "Git",
+      "question": "Что произойдёт при выполнении git merge feature, если текущая ветка main и слияние возможно без конфликтов?",
+      "options": [
+        {
+          "text": "Изменения из ветки feature будут объединены в текущую ветку main, при необходимости создастся новый коммит слияния",
+          "correct": true
+        },
+        {
+          "text": "Ветка feature будет удалена после слияния",
+          "correct": false
+        },
+        {
+          "text": "Ветка main будет полностью заменена содержимым feature",
+          "correct": false
+        },
+        {
+          "text": "Обе ветки будут отправлены на удалённый сервер",
+          "correct": false
+        }
+      ],
+      "explanation": "git merge объединяет историю указанной ветки в текущую. Если история разошлась, создаётся коммит слияния; ветка feature при этом не удаляется."
+    },
+    {
+      "id": "git-11",
+      "topic": "Git",
+      "question": "Как отменить изменения в файле, которые ещё не добавлены в индекс, вернув его к версии из последнего коммита?",
+      "options": [
+        {
+          "text": "git restore <файл>",
+          "correct": true
+        },
+        {
+          "text": "git add <файл>",
+          "correct": false
+        },
+        {
+          "text": "git commit <файл>",
+          "correct": false
+        },
+        {
+          "text": "git remote add <файл>",
+          "correct": false
+        }
+      ],
+      "explanation": "git restore <файл> восстанавливает рабочую копию файла из индекса или последнего коммита, отбрасывая незакоммиченные правки. git add, наоборот, добавляет изменения в индекс."
+    },
+    {
+      "id": "git-12",
+      "topic": "Git",
+      "question": "Для чего используется команда git tag?",
+      "options": [
+        {
+          "text": "Она создаёт метки на определённых коммитах, например для обозначения версий релиза",
+          "correct": true
+        },
+        {
+          "text": "Она помечает файлы как игнорируемые",
+          "correct": false
+        },
+        {
+          "text": "Она связывает локальный репозиторий с удалённым",
+          "correct": false
+        },
+        {
+          "text": "Она создаёт новую ветку для тегов",
+          "correct": false
+        }
+      ],
+      "explanation": "git tag позволяет ставить именованные метки на коммиты, чаще всего для фиксации релизов (например, v1.0.0). Теги не перемещаются вместе с новыми коммитами."
+    },
+    {
+      "id": "git-13",
+      "topic": "Git",
+      "question": "Что делает команда git remote add origin <url>?",
+      "options": [
+        {
+          "text": "Добавляет удалённый репозиторий с именем origin по указанному адресу",
+          "correct": true
+        },
+        {
+          "text": "Клонирует репозиторий по адресу в текущий каталог",
+          "correct": false
+        },
+        {
+          "text": "Отправляет все локальные коммиты на сервер",
+          "correct": false
+        },
+        {
+          "text": "Создаёт новую локальную ветку origin",
+          "correct": false
+        }
+      ],
+      "explanation": "git remote add origin <url> регистрирует удалённый репозиторий под именем origin. Чтобы клонировать, используют git clone, а для отправки — git push."
+    },
+    {
+      "id": "git-14",
+      "topic": "Git",
+      "question": "Какая команда отправляет локальные коммиты текущей ветки в удалённый репозиторий origin?",
+      "options": [
+        {
+          "text": "git push origin <ветка>",
+          "correct": true
+        },
+        {
+          "text": "git fetch origin",
+          "correct": false
+        },
+        {
+          "text": "git clone origin",
+          "correct": false
+        },
+        {
+          "text": "git log origin",
+          "correct": false
+        }
+      ],
+      "explanation": "git push origin <ветка> передаёт локальные коммиты указанной ветки в удалённый репозиторий origin. git fetch, наоборот, загружает изменения из удалённого репозитория."
+    },
+    {
+      "id": "git-15",
+      "topic": "Git",
+      "question": "Что означает состояние detached HEAD?",
+      "options": [
+        {
+          "text": "HEAD указывает напрямую на коммит, а не на ветку, поэтому новые коммиты не привязаны ни к одной ветке",
+          "correct": true
+        },
+        {
+          "text": "Репозиторий повреждён и требует переустановки Git",
+          "correct": false
+        },
+        {
+          "text": "Удалённый репозиторий недоступен",
+          "correct": false
+        },
+        {
+          "text": "Текущая ветка полностью слита с основной",
+          "correct": false
+        }
+      ],
+      "explanation": "В состоянии detached HEAD вы находитесь на конкретном коммите, а не на ветке. Сделанные здесь коммиты не будут видны в истории ветки, пока вы не создадите для них ветку."
+    },
+    {
+      "id": "git-16",
+      "topic": "Git",
+      "question": "Какая команда позволяет временно отложить текущие изменения, а затем вернуть их и удалить из хранилища отложенных изменений?",
+      "options": [
+        {
+          "text": "git stash pop",
+          "correct": true
+        },
+        {
+          "text": "git stash list",
+          "correct": false
+        },
+        {
+          "text": "git stash clear",
+          "correct": false
+        },
+        {
+          "text": "git stash drop",
+          "correct": false
+        }
+      ],
+      "explanation": "git stash pop применяет последние отложенные изменения к рабочей директории и удаляет их из списка stash. git stash apply применяет, но оставляет запись в списке."
+    },
+    {
+      "id": "git-17",
+      "topic": "Git",
+      "question": "Что делает команда git reset --soft HEAD~1?",
+      "options": [
+        {
+          "text": "Отменяет последний коммит, оставляя его изменения в индексе для повторного коммита",
+          "correct": true
+        },
+        {
+          "text": "Полностью удаляет изменения последнего коммита из рабочей директории",
+          "correct": false
+        },
+        {
+          "text": "Создаёт новый коммит поверх последнего",
+          "correct": false
+        },
+        {
+          "text": "Отправляет последний коммит на удалённый сервер",
+          "correct": false
+        }
+      ],
+      "explanation": "git reset --soft перемещает указатель ветки на предыдущий коммит, но сохраняет изменения в индексе. Так удобно пересобрать коммит с другим сообщением или набором файлов."
+    },
+    {
+      "id": "git-18",
+      "topic": "Git",
+      "question": "Для чего нужна команда git rebase?",
+      "options": [
+        {
+          "text": "Она переносит коммиты одной ветки поверх другой, переписывая историю для более линейного вида",
+          "correct": true
+        },
+        {
+          "text": "Она безвозвратно удаляет ветку вместе со всеми коммитами",
+          "correct": false
+        },
+        {
+          "text": "Она создаёт резервную копию репозитория на диске",
+          "correct": false
+        },
+        {
+          "text": "Она сравнивает два файла построчно",
+          "correct": false
+        }
+      ],
+      "explanation": "git rebase применяет коммиты текущей ветки поверх указанной базовой ветки, создавая новые коммиты с другими хешами. Переписывать историю опубликованных веток нужно осторожно."
+    },
+    {
+      "id": "git-19",
+      "topic": "Git",
+      "question": "Как посмотреть, какие изменения внесены в файлы, но ещё не добавлены в индекс?",
+      "options": [
+        {
+          "text": "git diff",
+          "correct": true
+        },
+        {
+          "text": "git status --ignored",
+          "correct": false
+        },
+        {
+          "text": "git log -p --all",
+          "correct": false
+        },
+        {
+          "text": "git remote -v",
+          "correct": false
+        }
+      ],
+      "explanation": "git diff показывает различия между рабочей директорией и индексом, то есть незастейдженные изменения. Для застейдженных изменений используют git diff --staged."
+    },
+    {
+      "id": "git-20",
+      "topic": "Git",
+      "question": "Что делает команда git cherry-pick <хеш>?",
+      "options": [
+        {
+          "text": "Применяет изменения указанного коммита к текущей ветке в виде нового коммита",
+          "correct": true
+        },
+        {
+          "text": "Удаляет указанный коммит из истории всех веток",
+          "correct": false
+        },
+        {
+          "text": "Помечает коммит как черновик",
+          "correct": false
+        },
+        {
+          "text": "Сравнивает две ветки и выводит различия",
+          "correct": false
+        }
+      ],
+      "explanation": "git cherry-pick переносит изменения выбранного коммита в текущую ветку, создавая новый коммит с другим хешем. Это удобно для выборочного переноса исправлений между ветками."
     },
     {
       "id": "databases-1",
       "topic": "Databases",
       "question": "Что означает аббревиатура SQL?",
       "options": [
-        { "text": "Structured Query Language", "correct": true },
-        { "text": "Simple Question Language", "correct": false },
-        { "text": "Sequential Query Logic", "correct": false },
-        { "text": "Standard Quality Layer", "correct": false }
+        {
+          "text": "Structured Query Language",
+          "correct": true
+        },
+        {
+          "text": "Simple Question Language",
+          "correct": false
+        },
+        {
+          "text": "Sequential Query Logic",
+          "correct": false
+        },
+        {
+          "text": "Standard Quality Layer",
+          "correct": false
+        }
       ],
       "explanation": "SQL — язык структурированных запросов для работы с реляционными БД."
     },
@@ -197,10 +2429,22 @@
       "topic": "Databases",
       "question": "Какой ключ однозначно идентифицирует строку в таблице?",
       "options": [
-        { "text": "Первичный ключ", "correct": true },
-        { "text": "Внешний ключ", "correct": false },
-        { "text": "Индекс", "correct": false },
-        { "text": "Представление", "correct": false }
+        {
+          "text": "Первичный ключ",
+          "correct": true
+        },
+        {
+          "text": "Внешний ключ",
+          "correct": false
+        },
+        {
+          "text": "Индекс",
+          "correct": false
+        },
+        {
+          "text": "Представление",
+          "correct": false
+        }
       ],
       "explanation": "Первичный ключ уникально идентифицирует каждую запись таблицы."
     },
@@ -209,12 +2453,432 @@
       "topic": "Databases",
       "question": "Какая команда SQL извлекает данные из таблицы?",
       "options": [
-        { "text": "SELECT", "correct": true },
-        { "text": "INSERT", "correct": false },
-        { "text": "UPDATE", "correct": false },
-        { "text": "DELETE", "correct": false }
+        {
+          "text": "SELECT",
+          "correct": true
+        },
+        {
+          "text": "INSERT",
+          "correct": false
+        },
+        {
+          "text": "UPDATE",
+          "correct": false
+        },
+        {
+          "text": "DELETE",
+          "correct": false
+        }
       ],
       "explanation": "SELECT используется для выборки данных из одной или нескольких таблиц."
+    },
+    {
+      "id": "databases-4",
+      "topic": "Databases",
+      "question": "Что гарантирует ограничение PRIMARY KEY в таблице?",
+      "options": [
+        {
+          "text": "Уникальность и обязательность (NOT NULL) значений в столбце или наборе столбцов",
+          "correct": true
+        },
+        {
+          "text": "Автоматическое создание индекса только для поиска по внешним ключам",
+          "correct": false
+        },
+        {
+          "text": "Разрешает повторяющиеся значения, если они не равны NULL",
+          "correct": false
+        },
+        {
+          "text": "Связывает таблицу с другой таблицей через внешний ключ",
+          "correct": false
+        }
+      ],
+      "explanation": "PRIMARY KEY требует, чтобы значения были уникальными и не равными NULL, и тем самым однозначно идентифицирует каждую строку таблицы."
+    },
+    {
+      "id": "databases-5",
+      "topic": "Databases",
+      "question": "Для чего используется FOREIGN KEY в реляционной базе данных?",
+      "options": [
+        {
+          "text": "Чтобы обеспечить ссылочную целостность, ссылаясь на ключ в другой (или той же) таблице",
+          "correct": true
+        },
+        {
+          "text": "Чтобы ускорить выполнение любых запросов SELECT за счёт кэширования строк",
+          "correct": false
+        },
+        {
+          "text": "Чтобы автоматически шифровать значения связанного столбца",
+          "correct": false
+        },
+        {
+          "text": "Чтобы запретить любые изменения данных в таблице навсегда",
+          "correct": false
+        }
+      ],
+      "explanation": "FOREIGN KEY связывает столбец с ключом другой таблицы и гарантирует, что ссылаемые значения существуют, обеспечивая ссылочную целостность."
+    },
+    {
+      "id": "databases-6",
+      "topic": "Databases",
+      "question": "Какой оператор SQL используется для фильтрации сгруппированных строк после агрегации?",
+      "options": [
+        {
+          "text": "HAVING",
+          "correct": true
+        },
+        {
+          "text": "WHERE",
+          "correct": false
+        },
+        {
+          "text": "ORDER BY",
+          "correct": false
+        },
+        {
+          "text": "LIMIT",
+          "correct": false
+        }
+      ],
+      "explanation": "WHERE фильтрует строки до группировки, а HAVING применяется к результатам GROUP BY, то есть фильтрует уже сгруппированные данные."
+    },
+    {
+      "id": "databases-7",
+      "topic": "Databases",
+      "question": "Чем отличается COUNT(*) от COUNT(имя_столбца)?",
+      "options": [
+        {
+          "text": "COUNT(*) считает все строки, а COUNT(столбец) не учитывает строки, где значение этого столбца равно NULL",
+          "correct": true
+        },
+        {
+          "text": "COUNT(*) считает только уникальные строки, а COUNT(столбец) — все строки",
+          "correct": false
+        },
+        {
+          "text": "Они всегда возвращают одинаковый результат при любых данных",
+          "correct": false
+        },
+        {
+          "text": "COUNT(столбец) работает только с числовыми типами, а COUNT(*) — с любыми",
+          "correct": false
+        }
+      ],
+      "explanation": "COUNT(*) подсчитывает количество строк, тогда как COUNT(столбец) игнорирует строки, в которых значение указанного столбца равно NULL."
+    },
+    {
+      "id": "databases-8",
+      "topic": "Databases",
+      "question": "Чем INNER JOIN отличается от LEFT JOIN?",
+      "options": [
+        {
+          "text": "INNER JOIN возвращает только совпавшие строки обеих таблиц, а LEFT JOIN сохраняет все строки левой таблицы, дополняя их NULL при отсутствии совпадения",
+          "correct": true
+        },
+        {
+          "text": "INNER JOIN возвращает все строки обеих таблиц, а LEFT JOIN — только совпавшие",
+          "correct": false
+        },
+        {
+          "text": "LEFT JOIN всегда сортирует результат, а INNER JOIN — нет",
+          "correct": false
+        },
+        {
+          "text": "INNER JOIN можно применять только к таблицам с одинаковым числом столбцов",
+          "correct": false
+        }
+      ],
+      "explanation": "INNER JOIN оставляет только строки, для которых нашлось соответствие в обеих таблицах, а LEFT JOIN включает все строки левой таблицы, подставляя NULL там, где совпадения нет."
+    },
+    {
+      "id": "databases-9",
+      "topic": "Databases",
+      "question": "Какую основную проблему решает нормализация базы данных?",
+      "options": [
+        {
+          "text": "Избыточность данных и связанные с ней аномалии вставки, обновления и удаления",
+          "correct": true
+        },
+        {
+          "text": "Замедление сети за счёт уменьшения числа таблиц",
+          "correct": false
+        },
+        {
+          "text": "Необходимость использовать индексы вместо первичных ключей",
+          "correct": false
+        },
+        {
+          "text": "Отказ от транзакций и блокировок",
+          "correct": false
+        }
+      ],
+      "explanation": "Нормализация разбивает данные на связанные таблицы, устраняя дублирование и предотвращая аномалии вставки, обновления и удаления."
+    },
+    {
+      "id": "databases-10",
+      "topic": "Databases",
+      "question": "Для чего в базе данных создают индекс по столбцу?",
+      "options": [
+        {
+          "text": "Чтобы ускорить поиск и фильтрацию по этому столбцу ценой дополнительного места и замедления вставки/обновления",
+          "correct": true
+        },
+        {
+          "text": "Чтобы автоматически запретить дубликаты значений без ограничения UNIQUE",
+          "correct": false
+        },
+        {
+          "text": "Чтобы зашифровать значения столбца при хранении",
+          "correct": false
+        },
+        {
+          "text": "Чтобы гарантировать, что столбец не содержит NULL",
+          "correct": false
+        }
+      ],
+      "explanation": "Индекс ускоряет чтение по столбцу, но занимает дополнительное место и увеличивает стоимость операций записи, так как его нужно поддерживать в актуальном состоянии."
+    },
+    {
+      "id": "databases-11",
+      "topic": "Databases",
+      "question": "Что означает свойство Atomicity в свойствах ACID транзакции?",
+      "options": [
+        {
+          "text": "Транзакция выполняется целиком или не выполняется вовсе, без частичных изменений",
+          "correct": true
+        },
+        {
+          "text": "Транзакция всегда выполняется быстрее обычных запросов",
+          "correct": false
+        },
+        {
+          "text": "Транзакция автоматически создаёт резервную копию базы данных",
+          "correct": false
+        },
+        {
+          "text": "Транзакция разрешает параллельным пользователям видеть незакоммиченные изменения",
+          "correct": false
+        }
+      ],
+      "explanation": "Atomicity гарантирует, что все операции транзакции применяются как единое целое: при сбое происходит откат, и база остаётся в согласованном состоянии."
+    },
+    {
+      "id": "databases-12",
+      "topic": "Databases",
+      "question": "Почему условие WHERE столбец = NULL в SQL обычно не находит строк?",
+      "options": [
+        {
+          "text": "Сравнение с NULL даёт неизвестный результат, поэтому для проверки нужно использовать IS NULL",
+          "correct": true
+        },
+        {
+          "text": "NULL всегда равен нулю, и строки с NULL отбрасываются",
+          "correct": false
+        },
+        {
+          "text": "WHERE не поддерживает ключевое слово NULL",
+          "correct": false
+        },
+        {
+          "text": "NULL сравнивается только оператором LIKE",
+          "correct": false
+        }
+      ],
+      "explanation": "NULL означает отсутствие значения, и любое сравнение с ним через = даёт UNKNOWN, поэтому правильная проверка выполняется через IS NULL или IS NOT NULL."
+    },
+    {
+      "id": "databases-13",
+      "topic": "Databases",
+      "question": "В чём разница между UNION и UNION ALL?",
+      "options": [
+        {
+          "text": "UNION удаляет дубликаты строк, а UNION ALL оставляет все строки, включая повторяющиеся",
+          "correct": true
+        },
+        {
+          "text": "UNION ALL удаляет дубликаты, а UNION оставляет все строки",
+          "correct": false
+        },
+        {
+          "text": "UNION объединяет столбцы, а UNION ALL — строки",
+          "correct": false
+        },
+        {
+          "text": "Они полностью идентичны и различаются только синтаксисом",
+          "correct": false
+        }
+      ],
+      "explanation": "UNION объединяет результаты и устраняет дубликаты (обычно с сортировкой), а UNION ALL просто конкатенирует строки без удаления повторов, что быстрее."
+    },
+    {
+      "id": "databases-14",
+      "topic": "Databases",
+      "question": "Чем DELETE отличается от TRUNCATE TABLE?",
+      "options": [
+        {
+          "text": "DELETE удаляет строки по условию и может быть отменён в транзакции, а TRUNCATE быстро очищает всю таблицу и обычно не пишет построчный журнал",
+          "correct": true
+        },
+        {
+          "text": "TRUNCATE удаляет отдельные строки по условию WHERE, а DELETE — всю таблицу",
+          "correct": false
+        },
+        {
+          "text": "DELETE всегда удаляет саму таблицу, а TRUNCATE — только данные",
+          "correct": false
+        },
+        {
+          "text": "Обе команды удаляют таблицу вместе со структурой",
+          "correct": false
+        }
+      ],
+      "explanation": "DELETE работает построчно и допускает условие WHERE и откат, а TRUNCATE освобождает всю таблицу целиком, обычно быстрее и с иными правилами транзакционности и сброса счётчиков."
+    },
+    {
+      "id": "databases-15",
+      "topic": "Databases",
+      "question": "Что делает ключевое слово DISTINCT в запросе SELECT?",
+      "options": [
+        {
+          "text": "Убирает повторяющиеся строки из результата",
+          "correct": true
+        },
+        {
+          "text": "Сортирует результат по возрастанию",
+          "correct": false
+        },
+        {
+          "text": "Ограничивает число возвращаемых строк",
+          "correct": false
+        },
+        {
+          "text": "Возвращает только строки, где нет NULL",
+          "correct": false
+        }
+      ],
+      "explanation": "DISTINCT исключает дублирующиеся строки результата, оставляя по одному экземпляру каждой уникальной комбинации выбранных столбцов."
+    },
+    {
+      "id": "databases-16",
+      "topic": "Databases",
+      "question": "Какая команда SQL изменяет значения в существующих строках таблицы?",
+      "options": [
+        {
+          "text": "UPDATE",
+          "correct": true
+        },
+        {
+          "text": "INSERT",
+          "correct": false
+        },
+        {
+          "text": "ALTER TABLE",
+          "correct": false
+        },
+        {
+          "text": "CREATE",
+          "correct": false
+        }
+      ],
+      "explanation": "UPDATE изменяет значения существующих строк (обычно с условием WHERE), тогда как INSERT добавляет новые, ALTER TABLE меняет структуру, а CREATE создаёт объекты."
+    },
+    {
+      "id": "databases-17",
+      "topic": "Databases",
+      "question": "Какое требование предъявляет вторая нормальная форма (2НФ)?",
+      "options": [
+        {
+          "text": "Таблица должна быть в 1НФ, и каждый неключевой атрибут должен полностью зависеть от всего первичного ключа, без частичных зависимостей",
+          "correct": true
+        },
+        {
+          "text": "Все атрибуты должны быть числовыми",
+          "correct": false
+        },
+        {
+          "text": "Таблица не должна содержать внешних ключей",
+          "correct": false
+        },
+        {
+          "text": "Каждый столбец должен быть проиндексирован",
+          "correct": false
+        }
+      ],
+      "explanation": "2НФ устраняет частичные зависимости: при составном первичном ключе неключевые атрибуты должны зависеть от ключа целиком, а не от его части."
+    },
+    {
+      "id": "databases-18",
+      "topic": "Databases",
+      "question": "Какой способ лучше всего защищает от SQL-инъекций?",
+      "options": [
+        {
+          "text": "Использование параметризованных запросов (prepared statements) с передачей значений отдельно от SQL-кода",
+          "correct": true
+        },
+        {
+          "text": "Ручное экранирование кавычек только для чисел",
+          "correct": false
+        },
+        {
+          "text": "Скрытие сообщений об ошибках базы данных",
+          "correct": false
+        },
+        {
+          "text": "Ограничение длины вводимой строки в форме",
+          "correct": false
+        }
+      ],
+      "explanation": "Параметризованные запросы отделяют данные от SQL-кода, поэтому введённые значения не могут изменить структуру запроса и вызвать инъекцию."
+    },
+    {
+      "id": "databases-19",
+      "topic": "Databases",
+      "question": "Зачем используется предложение GROUP BY в SQL-запросе?",
+      "options": [
+        {
+          "text": "Чтобы сгруппировать строки с одинаковыми значениями и применять к группам агрегатные функции",
+          "correct": true
+        },
+        {
+          "text": "Чтобы отсортировать строки по нескольким столбцам",
+          "correct": false
+        },
+        {
+          "text": "Чтобы объединить результаты двух независимых запросов",
+          "correct": false
+        },
+        {
+          "text": "Чтобы удалить из таблицы повторяющиеся строки навсегда",
+          "correct": false
+        }
+      ],
+      "explanation": "GROUP BY объединяет строки в группы по заданным столбцам, и агрегатные функции (COUNT, SUM, AVG и др.) вычисляются отдельно для каждой группы."
+    },
+    {
+      "id": "databases-20",
+      "topic": "Databases",
+      "question": "Что произойдёт при удалении родительской строки, если внешний ключ объявлен с ON DELETE CASCADE?",
+      "options": [
+        {
+          "text": "Связанные дочерние строки будут автоматически удалены",
+          "correct": true
+        },
+        {
+          "text": "Удаление будет запрещено из-за ссылочной целостности",
+          "correct": false
+        },
+        {
+          "text": "Связанные дочерние строки получат значение NULL во внешнем ключе",
+          "correct": false
+        },
+        {
+          "text": "Будет удалена вся дочерняя таблица целиком",
+          "correct": false
+        }
+      ],
+      "explanation": "ON DELETE CASCADE задаёт каскадное удаление: при удалении родительской строки автоматически удаляются все дочерние строки, ссылающиеся на неё."
     }
   ]
 }
