@@ -8,4 +8,5 @@ urlpatterns = [
     path("", views.home, name="home"),
     path("quiz/start/", views.start_quiz, name="start"),
     path("quiz/question/", views.question, name="question"),
+    path("quiz/answer/", views.answer, name="answer"),
 ]

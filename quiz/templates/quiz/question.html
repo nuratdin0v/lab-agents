@@ -27,18 +27,58 @@
     <p class="eyebrow">Вопрос {{ current_number }}</p>
     <h1 class="question-title">{{ question.text }}</h1>
 
-    <div class="option-list" aria-label="Варианты ответа">
-      {% for option in options %}
-        <div class="option">
-          <span class="option__marker" aria-hidden="true"></span>
-          <span class="option__text">{{ option.text }}</span>
-        </div>
-      {% endfor %}
-    </div>
+    {% if feedback %}
+      <div class="option-list" aria-label="Результат ответа">
+        {% for option in options %}
+          <div class="option {% if option.id == feedback.correct_option_id %}option--correct{% endif %} {% if option.id == feedback.selected_option_id and not feedback.is_correct %}option--incorrect{% endif %} {% if option.id == feedback.selected_option_id %}option--selected{% endif %}">
+            <span class="option__marker" aria-hidden="true"></span>
+            <span class="option__text">{{ option.text }}</span>
+          </div>
+        {% endfor %}
+      </div>
 
-    <p class="question-note">
-      Отправка ответа и переход к следующему вопросу появятся на следующем этапе.
-    </p>
+      <section class="feedback feedback--{% if feedback.is_correct %}ok{% else %}error{% endif %}">
+        <h2>{{ feedback.message }}</h2>
+        <p class="feedback__row">
+          <span>Ваш ответ:</span>
+          <strong>{{ feedback.selected_option_text }}</strong>
+        </p>
+        <p class="feedback__row">
+          <span>Правильный ответ:</span>
+          <strong>{{ feedback.correct_option_text }}</strong>
+        </p>
+        {% if feedback.explanation %}
+          <p class="feedback__explanation">{{ feedback.explanation }}</p>
+        {% endif %}
+      </section>
+
+      <p class="question-note">
+        Переход к следующему вопросу появится на следующем этапе.
+      </p>
+    {% else %}
+      <form class="answer-form" method="post" action="{% url 'quiz:answer' %}">
+        {% csrf_token %}
+        <input type="hidden" name="attempt_id" value="{{ attempt_id }}">
+
+        <div class="option-list" aria-label="Варианты ответа">
+          {% for option in options %}
+            <label class="option option--selectable">
+              <input
+                class="option__input"
+                type="radio"
+                name="option_id"
+                value="{{ option.id }}"
+                required
+              >
+              <span class="option__marker" aria-hidden="true"></span>
+              <span class="option__text">{{ option.text }}</span>
+            </label>
+          {% endfor %}
+        </div>
+
+        <button class="button button--primary" type="submit">Ответить</button>
+      </form>
+    {% endif %}
   </article>
 </section>
 {% endblock %}

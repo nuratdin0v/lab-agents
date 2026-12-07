@@ -399,6 +399,7 @@ code {
 }
 
 .option {
+  position: relative;
   display: flex;
   align-items: flex-start;
   gap: 14px;
@@ -406,6 +407,28 @@ code {
   border: 1px solid var(--border);
   border-radius: 16px;
   background: rgba(15, 23, 42, 0.55);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.option--selectable {
+  cursor: pointer;
+}
+
+.option--selectable:hover {
+  border-color: rgba(125, 211, 252, 0.5);
+}
+
+.option--selectable:focus-within {
+  outline: 3px solid rgba(125, 211, 252, 0.45);
+  outline-offset: 2px;
+}
+
+.option__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .option__marker {
@@ -418,8 +441,92 @@ code {
   box-shadow: inset 0 0 0 4px rgba(7, 11, 22, 0.9);
 }
 
+.option__input:checked + .option__marker {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(125, 211, 252, 0.16);
+}
+
 .option__text {
   line-height: 1.55;
+}
+
+.option--selected {
+  border-color: rgba(125, 211, 252, 0.5);
+}
+
+.option--correct {
+  border-color: rgba(134, 239, 172, 0.55);
+  background: rgba(22, 101, 52, 0.18);
+}
+
+.option--correct .option__marker {
+  border-color: var(--ok);
+  background: var(--ok);
+  box-shadow: none;
+}
+
+.option--incorrect {
+  border-color: rgba(248, 113, 113, 0.55);
+  background: rgba(127, 29, 29, 0.2);
+}
+
+.option--incorrect .option__marker {
+  border-color: #f87171;
+  background: #f87171;
+  box-shadow: none;
+}
+
+.answer-form {
+  display: grid;
+  gap: 20px;
+}
+
+.answer-form .button {
+  justify-self: start;
+  margin-top: 4px;
+}
+
+.feedback {
+  margin-top: 26px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.feedback--ok {
+  border-color: rgba(134, 239, 172, 0.4);
+  background: rgba(22, 101, 52, 0.14);
+}
+
+.feedback--error {
+  border-color: rgba(248, 113, 113, 0.4);
+  background: rgba(127, 29, 29, 0.14);
+}
+
+.feedback h2 {
+  margin: 0 0 14px;
+  font-size: 1.15rem;
+}
+
+.feedback__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.feedback__row strong {
+  color: var(--text);
+}
+
+.feedback__explanation {
+  margin: 16px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+  line-height: 1.6;
 }
 
 .question-note {

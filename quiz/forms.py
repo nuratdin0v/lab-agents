@@ -40,6 +40,21 @@ class StartQuizForm(forms.Form):
         return cleaned_data
 
 
+class AnswerForm(forms.Form):
+    attempt_id = forms.CharField(
+        max_length=64,
+        error_messages={"required": "Не указан идентификатор попытки."},
+    )
+    option_id = forms.IntegerField(
+        min_value=1,
+        error_messages={
+            "required": "Выберите вариант ответа.",
+            "invalid": "Некорректный вариант ответа.",
+            "min_value": "Некорректный вариант ответа.",
+        },
+    )
+
+
 class BaseAnswerOptionInlineFormSet(BaseInlineFormSet):
     default_error_messages = {
         "too_few_forms": "У вопроса должно быть ровно 4 варианта ответа.",

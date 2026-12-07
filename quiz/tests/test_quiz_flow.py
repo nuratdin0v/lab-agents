@@ -52,6 +52,27 @@ class QuizFlowTests(TestCase):
             },
         )
 
+    def current_question_data(self):
+        state = self.client.session["quiz_state"]
+        question = Question.objects.get(
+            pk=state["question_ids"][state["current_index"]]
+        )
+        correct_option = question.options.get(is_correct=True)
+        wrong_option = question.options.filter(is_correct=False).first()
+        return state, question, correct_option, wrong_option
+
+    def answer(self, option, *, attempt_id=None):
+        state = self.client.session["quiz_state"]
+        return self.client.post(
+            reverse("quiz:answer"),
+            {
+                "attempt_id": (
+                    attempt_id if attempt_id is not None else state["attempt_id"]
+                ),
+                "option_id": option.pk,
+            },
+        )
+
     def test_home_counts_only_active_questions_and_available_counts(self):
         response = self.client.get(reverse("quiz:home"))
 
@@ -170,6 +191,7 @@ class QuizFlowTests(TestCase):
 
     def test_question_displays_four_options_without_correct_flag(self):
         self.start(count=5)
+        state, question, _, _ = self.current_question_data()
 
         response = self.client.get(reverse("quiz:question"))
 
@@ -180,8 +202,16 @@ class QuizFlowTests(TestCase):
         self.assertEqual(len(response.context["options"]), 4)
         for option in response.context["options"]:
             self.assertEqual(set(option), {"id", "text"})
+        self.assertEqual(
+            set(response.context["question"]),
+            {"id", "text"},
+        )
         self.assertNotIn("feedback", response.context)
-        self.assertContains(response, response.context["question"].text)
+        self.assertContains(response, question.text)
+        self.assertContains(response, 'name="option_id"')
+        self.assertContains(response, 'name="csrfmiddlewaretoken"')
+        self.assertNotContains(response, "Правильный ответ")
+        self.assertNotContains(response, question.explanation)
 
     def test_question_clears_inactive_current_question(self):
         self.start(count=5)
@@ -222,4 +252,376 @@ class QuizFlowTests(TestCase):
         response = self.client.get(reverse("quiz:home"))
 
         self.assertEqual(response.status_code, 200)
+        self.assertNotIn("quiz_state", self.client.session)
+
+    def test_correct_answer_updates_state_and_feedback(self):
+        self.start(count=5)
+        state, question, correct_option, _ = self.current_question_data()
+
+        response = self.answer(correct_option)
+
+        self.assertRedirects(response, reverse("quiz:question"))
+        state = self.client.session["quiz_state"]
+        self.assertTrue(state["answered"])
+        self.assertEqual(state["correct_count"], 1)
+
+        feedback = state["feedback"]
+        self.assertEqual(feedback["question_id"], question.pk)
+        self.assertEqual(feedback["selected_option_id"], correct_option.pk)
+        self.assertEqual(feedback["selected_option_text"], correct_option.text)
+        self.assertEqual(feedback["correct_option_id"], correct_option.pk)
+        self.assertEqual(feedback["correct_option_text"], correct_option.text)
+        self.assertTrue(feedback["is_correct"])
+        self.assertEqual(feedback["message"], "Правильно!")
+        self.assertEqual(feedback["explanation"], question.explanation)
+
+    def test_incorrect_answer_updates_state_and_feedback(self):
+        self.start(count=5)
+        state, question, correct_option, wrong_option = self.current_question_data()
+
+        response = self.answer(wrong_option)
+
+        self.assertRedirects(response, reverse("quiz:question"))
+        state = self.client.session["quiz_state"]
+        self.assertTrue(state["answered"])
+        self.assertEqual(state["correct_count"], 0)
+
+        feedback = state["feedback"]
+        self.assertEqual(feedback["selected_option_id"], wrong_option.pk)
+        self.assertEqual(feedback["selected_option_text"], wrong_option.text)
+        self.assertEqual(feedback["correct_option_id"], correct_option.pk)
+        self.assertEqual(feedback["correct_option_text"], correct_option.text)
+        self.assertFalse(feedback["is_correct"])
+        self.assertEqual(feedback["message"], "Неправильно")
+        self.assertEqual(feedback["explanation"], question.explanation)
+
+    def test_correct_feedback_is_rendered_without_answer_form(self):
+        self.start(count=5)
+        state, question, correct_option, _ = self.current_question_data()
+        self.answer(correct_option)
+
+        response = self.client.get(reverse("quiz:question"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("feedback", response.context)
+        self.assertContains(response, "Правильно!")
+        self.assertContains(response, "Правильный ответ:")
+        self.assertContains(response, question.explanation)
+        self.assertNotContains(response, 'name="option_id"')
+        self.assertNotContains(response, "answer-form")
+
+    def test_incorrect_feedback_shows_selected_and_correct_answers(self):
+        self.start(count=5)
+        state, question, correct_option, wrong_option = self.current_question_data()
+        self.answer(wrong_option)
+
+        response = self.client.get(reverse("quiz:question"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Неправильно")
+        self.assertContains(response, wrong_option.text)
+        self.assertContains(response, correct_option.text)
+        self.assertContains(response, question.explanation)
+        self.assertNotContains(response, 'name="option_id"')
+
+    def test_repeated_page_load_does_not_increment_score(self):
+        self.start(count=5)
+        state, question, correct_option, _ = self.current_question_data()
+        self.answer(correct_option)
+
+        first_state = self.client.session["quiz_state"]
+        self.assertEqual(first_state["correct_count"], 1)
+
+        self.client.get(reverse("quiz:question"))
+        self.client.get(reverse("quiz:question"))
+
+        second_state = self.client.session["quiz_state"]
+        self.assertEqual(second_state["correct_count"], 1)
+        self.assertTrue(second_state["answered"])
+
+    def test_repeated_answer_does_not_increment_score(self):
+        self.start(count=5)
+        state, question, correct_option, _ = self.current_question_data()
+        self.answer(correct_option)
+
+        first_state = self.client.session["quiz_state"]
+        response = self.answer(correct_option)
+        second_state = self.client.session["quiz_state"]
+
+        self.assertRedirects(response, reverse("quiz:question"))
+        self.assertEqual(first_state["correct_count"], 1)
+        self.assertEqual(second_state["correct_count"], 1)
+        self.assertTrue(second_state["answered"])
+        self.assertEqual(second_state["feedback"], first_state["feedback"])
+
+    def test_answer_requires_post(self):
+        response = self.client.get(reverse("quiz:answer"))
+
+        self.assertEqual(response.status_code, 405)
+
+    def test_answer_requires_csrf(self):
+        client = Client(enforce_csrf_checks=True)
+
+        response = client.post(
+            reverse("quiz:answer"),
+            {"attempt_id": "some-attempt", "option_id": 1},
+        )
+
+        self.assertEqual(response.status_code, 403)
+
+    def test_answer_rejects_missing_attempt_id(self):
+        self.start(count=5)
+        state, question, correct_option, _ = self.current_question_data()
+
+        response = self.client.post(
+            reverse("quiz:answer"),
+            {"option_id": correct_option.pk},
+        )
+
+        self.assertRedirects(response, reverse("quiz:question"))
+        state = self.client.session["quiz_state"]
+        self.assertFalse(state["answered"])
+        self.assertEqual(state["correct_count"], 0)
+        self.assertIsNone(state["feedback"])
+
+    def test_answer_rejects_wrong_attempt_id(self):
+        self.start(count=5)
+        state, question, correct_option, _ = self.current_question_data()
+
+        response = self.answer(correct_option, attempt_id="wrong-attempt")
+
+        self.assertRedirects(response, reverse("quiz:question"))
+        state = self.client.session["quiz_state"]
+        self.assertFalse(state["answered"])
+        self.assertEqual(state["correct_count"], 0)
+        self.assertIsNone(state["feedback"])
+
+    def test_answer_rejects_missing_option_id(self):
+        self.start(count=5)
+        state, question, correct_option, _ = self.current_question_data()
+
+        response = self.client.post(
+            reverse("quiz:answer"),
+            {"attempt_id": state["attempt_id"]},
+        )
+
+        self.assertRedirects(response, reverse("quiz:question"))
+        state = self.client.session["quiz_state"]
+        self.assertFalse(state["answered"])
+        self.assertEqual(state["correct_count"], 0)
+        self.assertIsNone(state["feedback"])
+
+    def test_answer_rejects_nonexistent_option(self):
+        self.start(count=5)
+        state, question, correct_option, _ = self.current_question_data()
+
+        response = self.client.post(
+            reverse("quiz:answer"),
+            {
+                "attempt_id": state["attempt_id"],
+                "option_id": 999999,
+            },
+        )
+
+        self.assertRedirects(response, reverse("quiz:question"))
+        state = self.client.session["quiz_state"]
+        self.assertFalse(state["answered"])
+        self.assertEqual(state["correct_count"], 0)
+        self.assertIsNone(state["feedback"])
+
+    def test_answer_rejects_option_from_another_question(self):
+        self.start(count=5)
+        state, question, correct_option, _ = self.current_question_data()
+        other_question = Question.objects.get(pk=state["question_ids"][1])
+        other_option = other_question.options.first()
+
+        response = self.answer(other_option)
+
+        self.assertRedirects(response, reverse("quiz:question"))
+        state = self.client.session["quiz_state"]
+        self.assertFalse(state["answered"])
+        self.assertEqual(state["correct_count"], 0)
+        self.assertIsNone(state["feedback"])
+
+    def test_answer_after_completion_is_rejected(self):
+        self.start(count=5)
+        session = self.client.session
+        state = session["quiz_state"]
+        option = Question.objects.get(
+            pk=state["question_ids"][0]
+        ).options.first()
+
+        state["completed"] = True
+        state["current_index"] = len(state["question_ids"])
+        state["answered"] = False
+        state["feedback"] = None
+        session["quiz_state"] = state
+        session.save()
+
+        response = self.client.post(
+            reverse("quiz:answer"),
+            {
+                "attempt_id": state["attempt_id"],
+                "option_id": option.pk,
+            },
+        )
+
+        self.assertRedirects(response, reverse("quiz:home"))
+        state = self.client.session["quiz_state"]
+        self.assertTrue(state["completed"])
+        self.assertEqual(state["correct_count"], 0)
+        self.assertIsNone(state["feedback"])
+
+    def test_answer_rejects_inactive_current_question(self):
+        self.start(count=5)
+        state, question, correct_option, _ = self.current_question_data()
+        Question.objects.filter(pk=question.pk).update(is_active=False)
+
+        response = self.answer(correct_option)
+
+        self.assertRedirects(response, reverse("quiz:home"))
+        self.assertNotIn("quiz_state", self.client.session)
+
+    def test_answer_rejects_deleted_current_question(self):
+        self.start(count=5)
+        state, question, correct_option, _ = self.current_question_data()
+        question.delete()
+
+        response = self.answer(correct_option)
+
+        self.assertRedirects(response, reverse("quiz:home"))
+        self.assertNotIn("quiz_state", self.client.session)
+
+    def test_answer_rejects_corrupted_session_state(self):
+        session = self.client.session
+        session["quiz_state"] = {"bad": "state"}
+        session.save()
+
+        response = self.client.post(
+            reverse("quiz:answer"),
+            {"attempt_id": "some-attempt", "option_id": 1},
+        )
+
+        self.assertRedirects(response, reverse("quiz:home"))
+        self.assertNotIn("quiz_state", self.client.session)
+
+    def test_answer_rejects_question_with_three_options(self):
+        self.start(count=5)
+        state, question, correct_option, wrong_option = self.current_question_data()
+        wrong_option.delete()
+
+        response = self.answer(correct_option)
+
+        self.assertRedirects(response, reverse("quiz:home"))
+        self.assertNotIn("quiz_state", self.client.session)
+
+    def test_answer_rejects_question_with_five_options(self):
+        self.start(count=5)
+        state, question, correct_option, _ = self.current_question_data()
+        AnswerOption.objects.create(
+            question=question,
+            text="Лишний вариант",
+            is_correct=False,
+            sort_order=99,
+        )
+
+        response = self.answer(correct_option)
+
+        self.assertRedirects(response, reverse("quiz:home"))
+        self.assertNotIn("quiz_state", self.client.session)
+
+    def test_answer_rejects_question_without_correct_option(self):
+        self.start(count=5)
+        state, question, correct_option, _ = self.current_question_data()
+        question.options.update(is_correct=False)
+
+        response = self.answer(correct_option)
+
+        self.assertRedirects(response, reverse("quiz:home"))
+        self.assertNotIn("quiz_state", self.client.session)
+
+    def test_answer_rejects_question_with_two_correct_options(self):
+        self.start(count=5)
+        state, question, correct_option, wrong_option = self.current_question_data()
+        wrong_option.is_correct = True
+        wrong_option.save(update_fields=["is_correct"])
+
+        response = self.answer(correct_option)
+
+        self.assertRedirects(response, reverse("quiz:home"))
+        self.assertNotIn("quiz_state", self.client.session)
+
+    def test_question_rejects_feedback_with_option_from_another_question(self):
+        self.start(count=5)
+        state, question, correct_option, _ = self.current_question_data()
+        self.answer(correct_option)
+        other_question = Question.objects.exclude(pk=question.pk).first()
+        other_option = other_question.options.first()
+
+        session = self.client.session
+        state = session["quiz_state"]
+        state["feedback"]["selected_option_id"] = other_option.pk
+        state["feedback"]["selected_option_text"] = other_option.text
+        state["feedback"]["correct_option_id"] = other_option.pk
+        state["feedback"]["correct_option_text"] = other_option.text
+        session["quiz_state"] = state
+        session.save()
+
+        response = self.client.get(reverse("quiz:question"))
+
+        self.assertRedirects(response, reverse("quiz:home"))
+        self.assertNotIn("quiz_state", self.client.session)
+
+    def test_question_rejects_feedback_with_mismatched_text(self):
+        self.start(count=5)
+        state, question, correct_option, _ = self.current_question_data()
+        self.answer(correct_option)
+
+        session = self.client.session
+        state = session["quiz_state"]
+        state["feedback"]["selected_option_text"] = "Подменённый текст"
+        state["feedback"]["correct_option_text"] = "Подменённый текст"
+        session["quiz_state"] = state
+        session.save()
+
+        response = self.client.get(reverse("quiz:question"))
+
+        self.assertRedirects(response, reverse("quiz:home"))
+        self.assertNotIn("quiz_state", self.client.session)
+
+    def test_question_rejects_feedback_when_actual_correctness_differs(self):
+        self.start(count=5)
+        state, question, correct_option, wrong_option = self.current_question_data()
+        self.answer(correct_option)
+
+        AnswerOption.objects.filter(pk=correct_option.pk).update(is_correct=False)
+        AnswerOption.objects.filter(pk=wrong_option.pk).update(is_correct=True)
+
+        response = self.client.get(reverse("quiz:question"))
+
+        self.assertRedirects(response, reverse("quiz:home"))
+        self.assertNotIn("quiz_state", self.client.session)
+
+    def test_question_rejects_feedback_when_multiple_correct_options(self):
+        self.start(count=5)
+        state, question, correct_option, wrong_option = self.current_question_data()
+        self.answer(correct_option)
+
+        AnswerOption.objects.filter(pk=wrong_option.pk).update(is_correct=True)
+
+        response = self.client.get(reverse("quiz:question"))
+
+        self.assertRedirects(response, reverse("quiz:home"))
+        self.assertNotIn("quiz_state", self.client.session)
+
+    def test_question_rejects_feedback_when_correct_option_missing(self):
+        self.start(count=5)
+        state, question, correct_option, _ = self.current_question_data()
+        self.answer(correct_option)
+
+        question.options.update(is_correct=False)
+
+        response = self.client.get(reverse("quiz:question"))
+
+        self.assertRedirects(response, reverse("quiz:home"))
         self.assertNotIn("quiz_state", self.client.session)
