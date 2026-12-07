@@ -73,6 +73,29 @@ class QuizFlowTests(TestCase):
             },
         )
 
+    def next_question(self, *, attempt_id=None):
+        state = self.client.session["quiz_state"]
+        return self.client.post(
+            reverse("quiz:next"),
+            {
+                "attempt_id": (
+                    attempt_id if attempt_id is not None else state["attempt_id"]
+                ),
+            },
+        )
+
+    def answer_current(self, *, correct=True):
+        _, _, correct_option, wrong_option = self.current_question_data()
+        return self.answer(correct_option if correct else wrong_option)
+
+    def play_quiz(self, correct_flags):
+        self.start(count=len(correct_flags))
+        response = None
+        for is_correct in correct_flags:
+            self.answer_current(correct=is_correct)
+            response = self.next_question()
+        return response
+
     def test_home_counts_only_active_questions_and_available_counts(self):
         response = self.client.get(reverse("quiz:home"))
 
@@ -625,3 +648,321 @@ class QuizFlowTests(TestCase):
 
         self.assertRedirects(response, reverse("quiz:home"))
         self.assertNotIn("quiz_state", self.client.session)
+
+    def test_next_after_correct_answer_advances(self):
+        self.start(count=5)
+        self.answer_current(correct=True)
+
+        response = self.next_question()
+
+        self.assertRedirects(response, reverse("quiz:question"))
+        state = self.client.session["quiz_state"]
+        self.assertEqual(state["current_index"], 1)
+        self.assertFalse(state["answered"])
+        self.assertIsNone(state["feedback"])
+        self.assertFalse(state["completed"])
+        self.assertEqual(state["correct_count"], 1)
+
+    def test_next_after_incorrect_answer_advances(self):
+        self.start(count=5)
+        self.answer_current(correct=False)
+
+        response = self.next_question()
+
+        self.assertRedirects(response, reverse("quiz:question"))
+        state = self.client.session["quiz_state"]
+        self.assertEqual(state["current_index"], 1)
+        self.assertFalse(state["answered"])
+        self.assertIsNone(state["feedback"])
+        self.assertFalse(state["completed"])
+        self.assertEqual(state["correct_count"], 0)
+
+    def test_next_after_penultimate_question_opens_last(self):
+        self.start(count=5)
+        for _ in range(3):
+            self.answer_current(correct=True)
+            self.assertRedirects(
+                self.next_question(),
+                reverse("quiz:question"),
+            )
+
+        state = self.client.session["quiz_state"]
+        self.assertEqual(state["current_index"], 3)
+        self.assertFalse(state["completed"])
+
+        self.answer_current(correct=True)
+        response = self.next_question()
+
+        self.assertRedirects(response, reverse("quiz:question"))
+        state = self.client.session["quiz_state"]
+        self.assertEqual(state["current_index"], 4)
+        self.assertFalse(state["completed"])
+        self.assertFalse(state["answered"])
+        self.assertIsNone(state["feedback"])
+
+    def test_next_after_last_question_completes(self):
+        self.start(count=5)
+        for _ in range(4):
+            self.answer_current(correct=True)
+            self.next_question()
+
+        self.answer_current(correct=True)
+        response = self.next_question()
+
+        self.assertRedirects(response, reverse("quiz:result"))
+        state = self.client.session["quiz_state"]
+        self.assertEqual(state["current_index"], len(state["question_ids"]))
+        self.assertEqual(state["current_index"], 5)
+        self.assertTrue(state["completed"])
+        self.assertFalse(state["answered"])
+        self.assertIsNone(state["feedback"])
+        self.assertEqual(state["correct_count"], 5)
+
+    def test_result_calculates_correct_count_and_percent(self):
+        response = self.play_quiz([True, True, True, False, False])
+        self.assertRedirects(response, reverse("quiz:result"))
+
+        result = self.client.get(reverse("quiz:result"))
+
+        self.assertEqual(result.status_code, 200)
+        self.assertEqual(result.context["correct_count"], 3)
+        self.assertEqual(result.context["total"], 5)
+        self.assertEqual(result.context["percent"], 60)
+
+    def test_result_percent_zero_and_hundred(self):
+        for correct_flags, expected_percent in (
+            ([False] * 5, 0),
+            ([True] * 5, 100),
+        ):
+            with self.subTest(expected_percent=expected_percent):
+                self.play_quiz(correct_flags)
+                result = self.client.get(reverse("quiz:result"))
+                self.assertEqual(result.context["percent"], expected_percent)
+
+    def test_next_without_answer_is_rejected(self):
+        self.start(count=5)
+
+        response = self.next_question()
+
+        self.assertRedirects(response, reverse("quiz:question"))
+        state = self.client.session["quiz_state"]
+        self.assertEqual(state["current_index"], 0)
+        self.assertFalse(state["answered"])
+        self.assertFalse(state["completed"])
+
+    def test_repeated_next_does_not_advance(self):
+        self.start(count=5)
+        self.answer_current(correct=True)
+        self.next_question()
+
+        state = self.client.session["quiz_state"]
+        self.assertEqual(state["current_index"], 1)
+
+        response = self.next_question()
+
+        self.assertRedirects(response, reverse("quiz:question"))
+        state = self.client.session["quiz_state"]
+        self.assertEqual(state["current_index"], 1)
+        self.assertFalse(state["answered"])
+        self.assertFalse(state["completed"])
+
+    def test_next_rejects_missing_attempt_id(self):
+        self.start(count=5)
+        self.answer_current(correct=True)
+
+        response = self.client.post(reverse("quiz:next"), {})
+
+        self.assertRedirects(response, reverse("quiz:question"))
+        state = self.client.session["quiz_state"]
+        self.assertEqual(state["current_index"], 0)
+        self.assertTrue(state["answered"])
+        self.assertIsNotNone(state["feedback"])
+
+    def test_next_rejects_wrong_attempt_id(self):
+        self.start(count=5)
+        self.answer_current(correct=True)
+
+        response = self.next_question(attempt_id="wrong-attempt")
+
+        self.assertRedirects(response, reverse("quiz:question"))
+        state = self.client.session["quiz_state"]
+        self.assertEqual(state["current_index"], 0)
+        self.assertTrue(state["answered"])
+        self.assertIsNotNone(state["feedback"])
+
+    def test_next_ignores_client_supplied_state_parameters(self):
+        self.start(count=5)
+        self.answer_current(correct=True)
+        state = self.client.session["quiz_state"]
+
+        response = self.client.post(
+            reverse("quiz:next"),
+            {
+                "attempt_id": state["attempt_id"],
+                "current_index": 999,
+                "question_id": 123,
+                "correct_count": 999,
+            },
+        )
+
+        self.assertRedirects(response, reverse("quiz:question"))
+        state = self.client.session["quiz_state"]
+        self.assertEqual(state["current_index"], 1)
+        self.assertEqual(state["correct_count"], 1)
+        self.assertFalse(state["completed"])
+
+    def test_next_requires_post(self):
+        response = self.client.get(reverse("quiz:next"))
+
+        self.assertEqual(response.status_code, 405)
+
+    def test_next_requires_csrf(self):
+        client = Client(enforce_csrf_checks=True)
+
+        response = client.post(
+            reverse("quiz:next"),
+            {"attempt_id": "some-attempt"},
+        )
+
+        self.assertEqual(response.status_code, 403)
+
+    def test_next_without_session_redirects_home(self):
+        response = self.client.post(
+            reverse("quiz:next"),
+            {"attempt_id": "some-attempt"},
+        )
+
+        self.assertRedirects(response, reverse("quiz:home"))
+
+    def test_next_with_corrupted_session_clears_it(self):
+        session = self.client.session
+        session["quiz_state"] = {"bad": "state"}
+        session.save()
+
+        response = self.client.post(
+            reverse("quiz:next"),
+            {"attempt_id": "some-attempt"},
+        )
+
+        self.assertRedirects(response, reverse("quiz:home"))
+        self.assertNotIn("quiz_state", self.client.session)
+
+    def test_next_after_completion_redirects_to_result(self):
+        self.play_quiz([True] * 5)
+        state = self.client.session["quiz_state"]
+
+        response = self.client.post(
+            reverse("quiz:next"),
+            {"attempt_id": state["attempt_id"]},
+        )
+
+        self.assertRedirects(response, reverse("quiz:result"))
+        state = self.client.session["quiz_state"]
+        self.assertTrue(state["completed"])
+        self.assertEqual(state["current_index"], 5)
+
+    def test_next_rejects_feedback_inconsistent_with_db(self):
+        self.start(count=5)
+        state, question, correct_option, wrong_option = self.current_question_data()
+        self.answer(correct_option)
+
+        AnswerOption.objects.filter(pk=correct_option.pk).update(is_correct=False)
+        AnswerOption.objects.filter(pk=wrong_option.pk).update(is_correct=True)
+
+        response = self.next_question()
+
+        self.assertRedirects(response, reverse("quiz:home"))
+        self.assertNotIn("quiz_state", self.client.session)
+
+    def test_question_after_completion_redirects_to_result(self):
+        self.play_quiz([True] * 5)
+
+        response = self.client.get(reverse("quiz:question"))
+
+        self.assertRedirects(response, reverse("quiz:result"))
+
+    def test_result_requires_completion(self):
+        self.start(count=5)
+
+        response = self.client.get(reverse("quiz:result"))
+
+        self.assertRedirects(response, reverse("quiz:question"))
+
+    def test_result_without_session_redirects_home(self):
+        response = self.client.get(reverse("quiz:result"))
+
+        self.assertRedirects(response, reverse("quiz:home"))
+
+    def test_result_with_corrupted_session_clears_it(self):
+        session = self.client.session
+        session["quiz_state"] = {"bad": "state"}
+        session.save()
+
+        response = self.client.get(reverse("quiz:result"))
+
+        self.assertRedirects(response, reverse("quiz:home"))
+        self.assertNotIn("quiz_state", self.client.session)
+
+    def test_result_requires_get(self):
+        response = self.client.post(reverse("quiz:result"))
+
+        self.assertEqual(response.status_code, 405)
+
+    def test_result_ignores_query_parameters(self):
+        self.play_quiz([True, True, True, False, False])
+
+        response = self.client.get(
+            reverse("quiz:result"),
+            {"correct_count": 999, "percent": 100},
+        )
+
+        self.assertEqual(response.context["correct_count"], 3)
+        self.assertEqual(response.context["total"], 5)
+        self.assertEqual(response.context["percent"], 60)
+
+    def test_result_refresh_is_idempotent(self):
+        self.play_quiz([True, True, True, False, False])
+        first_state = dict(self.client.session["quiz_state"])
+
+        self.client.get(reverse("quiz:result"))
+        second_state = dict(self.client.session["quiz_state"])
+
+        self.assertEqual(first_state, second_state)
+        self.assertEqual(second_state["correct_count"], 3)
+        self.assertTrue(second_state["completed"])
+
+    def test_new_start_after_completion_replaces_state(self):
+        self.play_quiz([True] * 5)
+        old_attempt_id = self.client.session["quiz_state"]["attempt_id"]
+
+        self.start(count=5)
+
+        state = self.client.session["quiz_state"]
+        self.assertNotEqual(state["attempt_id"], old_attempt_id)
+        self.assertEqual(state["current_index"], 0)
+        self.assertEqual(state["correct_count"], 0)
+        self.assertFalse(state["answered"])
+        self.assertIsNone(state["feedback"])
+        self.assertFalse(state["completed"])
+        self.assertEqual(len(state["question_ids"]), 5)
+
+    def test_question_shows_next_button_after_answer(self):
+        self.start(count=5)
+        self.answer_current(correct=True)
+
+        response = self.client.get(reverse("quiz:question"))
+
+        self.assertContains(response, "Следующий вопрос")
+        self.assertNotContains(response, "Показать результат")
+
+    def test_question_shows_result_button_after_last_answer(self):
+        self.start(count=5)
+        for _ in range(4):
+            self.answer_current(correct=True)
+            self.next_question()
+
+        self.answer_current(correct=True)
+        response = self.client.get(reverse("quiz:question"))
+
+        self.assertContains(response, "Показать результат")
+        self.assertNotContains(response, "Следующий вопрос")

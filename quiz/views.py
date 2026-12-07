@@ -7,7 +7,7 @@ from django.shortcuts import redirect, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET, require_POST
 
-from .forms import AnswerForm, QUESTION_COUNT_CHOICES, StartQuizForm
+from .forms import AnswerForm, AttemptForm, QUESTION_COUNT_CHOICES, StartQuizForm
 from .models import Question, Topic
 
 QUIZ_SESSION_KEY = "quiz_state"
@@ -274,8 +274,7 @@ def question(request):
         return redirect("quiz:home")
 
     if state["completed"]:
-        messages.info(request, "Этот тест уже завершён.")
-        return redirect("quiz:home")
+        return redirect("quiz:result")
 
     question_id = state["question_ids"][state["current_index"]]
     current_question = (
@@ -438,3 +437,109 @@ def answer(request):
     request.session[QUIZ_SESSION_KEY] = state
 
     return redirect("quiz:question")
+
+
+@require_POST
+def next_question(request):
+    state, invalid_state = _load_quiz_state(request)
+
+    if state is None:
+        if invalid_state:
+            messages.error(request, "Состояние теста устарело. Начните новый тест.")
+        else:
+            messages.info(request, "Сначала выберите тему и количество вопросов.")
+        return redirect("quiz:home")
+
+    if state["completed"]:
+        return redirect("quiz:result")
+
+    if not state["answered"]:
+        messages.info(request, "Сначала ответьте на текущий вопрос.")
+        return redirect("quiz:question")
+
+    form = AttemptForm(request.POST)
+    if not form.is_valid():
+        for errors in form.errors.values():
+            for error in errors:
+                messages.error(request, error)
+        return redirect("quiz:question")
+
+    if form.cleaned_data["attempt_id"] != state["attempt_id"]:
+        messages.error(request, "Попытка устарела. Продолжите текущий тест.")
+        return redirect("quiz:question")
+
+    current_question = (
+        Question.objects.filter(
+            pk=state["question_ids"][state["current_index"]],
+            is_active=True,
+            topic_id=state["topic_id"],
+        )
+        .only("id")
+        .first()
+    )
+    if current_question is None:
+        request.session.pop(QUIZ_SESSION_KEY, None)
+        messages.error(request, "Вопрос больше недоступен. Начните тест заново.")
+        return redirect("quiz:home")
+
+    option_rows = list(
+        current_question.options.order_by("sort_order", "id").values(
+            "id", "text", "is_correct"
+        )
+    )
+    if not _feedback_matches_db(
+        state["feedback"], current_question.pk, option_rows
+    ):
+        request.session.pop(QUIZ_SESSION_KEY, None)
+        messages.error(
+            request,
+            "Данные ответа повреждены. Начните тест заново.",
+        )
+        return redirect("quiz:home")
+
+    next_index = state["current_index"] + 1
+    if next_index >= len(state["question_ids"]):
+        state["current_index"] = len(state["question_ids"])
+        state["answered"] = False
+        state["feedback"] = None
+        state["completed"] = True
+        request.session[QUIZ_SESSION_KEY] = state
+        return redirect("quiz:result")
+
+    state["current_index"] = next_index
+    state["answered"] = False
+    state["feedback"] = None
+    request.session[QUIZ_SESSION_KEY] = state
+    return redirect("quiz:question")
+
+
+@never_cache
+@require_GET
+def result(request):
+    state, invalid_state = _load_quiz_state(request)
+
+    if state is None:
+        if invalid_state:
+            messages.error(request, "Состояние теста устарело. Начните новый тест.")
+        else:
+            messages.info(request, "Сначала выберите тему и количество вопросов.")
+        return redirect("quiz:home")
+
+    if not state["completed"]:
+        messages.info(request, "Сначала завершите текущий тест.")
+        return redirect("quiz:question")
+
+    total = len(state["question_ids"])
+    correct_count = state["correct_count"]
+    percent = round(correct_count * 100 / total)
+
+    return render(
+        request,
+        "quiz/result.html",
+        {
+            "topic_name": state["topic_name"],
+            "correct_count": correct_count,
+            "total": total,
+            "percent": percent,
+        },
+    )

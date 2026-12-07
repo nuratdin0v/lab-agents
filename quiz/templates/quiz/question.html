@@ -52,9 +52,19 @@
         {% endif %}
       </section>
 
-      <p class="question-note">
-        Переход к следующему вопросу появится на следующем этапе.
-      </p>
+      <form class="next-form" method="post" action="{% url 'quiz:next' %}">
+        {% csrf_token %}
+        <input type="hidden" name="attempt_id" value="{{ attempt_id }}">
+        {% if current_number == total %}
+          <button class="button button--primary" type="submit">
+            Показать результат
+          </button>
+        {% else %}
+          <button class="button button--primary" type="submit">
+            Следующий вопрос
+          </button>
+        {% endif %}
+      </form>
     {% else %}
       <form class="answer-form" method="post" action="{% url 'quiz:answer' %}">
         {% csrf_token %}

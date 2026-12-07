@@ -538,6 +538,61 @@ code {
   line-height: 1.55;
 }
 
+.next-form {
+  margin-top: 24px;
+}
+
+.result-shell {
+  width: min(760px, 100%);
+  margin: 0 auto;
+}
+
+.result-title {
+  max-width: none;
+  margin: 0 0 26px;
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.result-card {
+  display: grid;
+  gap: 28px;
+  text-align: center;
+}
+
+.result-score {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+
+.result-percent {
+  color: var(--accent);
+  font-size: clamp(3.5rem, 12vw, 6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.result-count {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.result-count strong {
+  color: var(--text);
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
 @media (max-width: 780px) {
   .shell {
     padding: 44px 0 64px;

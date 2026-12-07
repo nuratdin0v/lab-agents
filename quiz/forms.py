@@ -55,6 +55,13 @@ class AnswerForm(forms.Form):
     )
 
 
+class AttemptForm(forms.Form):
+    attempt_id = forms.CharField(
+        max_length=64,
+        error_messages={"required": "Не указан идентификатор попытки."},
+    )
+
+
 class BaseAnswerOptionInlineFormSet(BaseInlineFormSet):
     default_error_messages = {
         "too_few_forms": "У вопроса должно быть ровно 4 варианта ответа.",

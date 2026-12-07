@@ -1,0 +1,26 @@
+{% extends "quiz/base.html" %}
+
+{% block title %}Результат теста — {{ topic_name }}{% endblock %}
+
+{% block content %}
+<section class="result-shell">
+  <p class="eyebrow">Результат теста</p>
+  <h1 class="result-title">{{ topic_name }}</h1>
+
+  <div class="result-card panel">
+    <div class="result-score">
+      <span class="result-percent">{{ percent }}%</span>
+      <p class="result-count">
+        Правильных ответов:
+        <strong>{{ correct_count }}</strong> из <strong>{{ total }}</strong>
+      </p>
+    </div>
+
+    <div class="result-actions">
+      <a class="button button--primary" href="{% url 'quiz:home' %}">
+        Пройти ещё раз
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}
