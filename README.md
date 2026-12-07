@@ -6,9 +6,10 @@
 
 ## Текущий статус
 
-Выполняется этап «На 4» — первая (свободная) версия приложения.
+Этап «На 4» — первая (свободная) версия приложения — реализован.
 
-Сейчас готовы **каркас, доменные модели и импорт демо-вопросов**:
+Сейчас реализованы каркас, доменные модели, импорт демо-вопросов и полный
+сценарий прохождения теста:
 
 - Django-проект `config`;
 - Django-приложение `quiz`;
@@ -83,7 +84,8 @@
 
 ```sh
 python3 .opencode/skills/webdev-quiz-questions/validate_questions.py data/questions.json
-docker compose config
+docker compose config --quiet
+docker compose ps
 docker compose exec web python manage.py check --database default
 docker compose exec web python manage.py showmigrations
 docker compose exec web python manage.py makemigrations --check --dry-run
