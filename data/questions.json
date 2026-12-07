@@ -1,0 +1,220 @@
+{
+  "questions": [
+    {
+      "id": "html-1",
+      "topic": "HTML",
+      "question": "Какой тег задаёт главный заголовок страницы?",
+      "options": [
+        { "text": "<h1>", "correct": true },
+        { "text": "<head>", "correct": false },
+        { "text": "<title>", "correct": false },
+        { "text": "<header>", "correct": false }
+      ],
+      "explanation": "<h1> — главный заголовок первого уровня."
+    },
+    {
+      "id": "html-2",
+      "topic": "HTML",
+      "question": "Какой атрибут задаёт адрес ссылки в теге <a>?",
+      "options": [
+        { "text": "href", "correct": true },
+        { "text": "src", "correct": false },
+        { "text": "alt", "correct": false },
+        { "text": "action", "correct": false }
+      ],
+      "explanation": "Атрибут href указывает целевой адрес гиперссылки."
+    },
+    {
+      "id": "html-3",
+      "topic": "HTML",
+      "question": "Для чего используется атрибут alt у тега <img>?",
+      "options": [
+        { "text": "Для текстового описания изображения", "correct": true },
+        { "text": "Для указания ширины изображения", "correct": false },
+        { "text": "Для задания адреса изображения", "correct": false },
+        { "text": "Для выравнивания изображения по центру", "correct": false }
+      ],
+      "explanation": "alt содержит альтернативный текст для доступности и случая, когда изображение не загрузилось."
+    },
+    {
+      "id": "css-1",
+      "topic": "CSS",
+      "question": "Какое свойство CSS меняет цвет текста?",
+      "options": [
+        { "text": "color", "correct": true },
+        { "text": "background-color", "correct": false },
+        { "text": "font-size", "correct": false },
+        { "text": "border", "correct": false }
+      ],
+      "explanation": "Свойство color задаёт цвет текста."
+    },
+    {
+      "id": "css-2",
+      "topic": "CSS",
+      "question": "Какой селектор выбирает элемент по его id?",
+      "options": [
+        { "text": "#header", "correct": true },
+        { "text": ".header", "correct": false },
+        { "text": "header", "correct": false },
+        { "text": "*header", "correct": false }
+      ],
+      "explanation": "Символ # перед именем задаёт селектор по идентификатору."
+    },
+    {
+      "id": "css-3",
+      "topic": "CSS",
+      "question": "Какое значение display делает элемент блочным контейнером-флексбоксом?",
+      "options": [
+        { "text": "flex", "correct": true },
+        { "text": "block", "correct": false },
+        { "text": "inline", "correct": false },
+        { "text": "none", "correct": false }
+      ],
+      "explanation": "display: flex включает флексбокс-раскладку для контейнера."
+    },
+    {
+      "id": "http-1",
+      "topic": "HTTP",
+      "question": "Какой HTTP-метод обычно используется для получения данных с сервера?",
+      "options": [
+        { "text": "GET", "correct": true },
+        { "text": "POST", "correct": false },
+        { "text": "DELETE", "correct": false },
+        { "text": "PUT", "correct": false }
+      ],
+      "explanation": "Метод GET предназначен для запроса ресурса без изменения состояния."
+    },
+    {
+      "id": "http-2",
+      "topic": "HTTP",
+      "question": "Какой код статуса означает, что ресурс не найден?",
+      "options": [
+        { "text": "404", "correct": true },
+        { "text": "200", "correct": false },
+        { "text": "301", "correct": false },
+        { "text": "500", "correct": false }
+      ],
+      "explanation": "404 Not Found сообщает, что запрошенный ресурс не существует."
+    },
+    {
+      "id": "http-3",
+      "topic": "HTTP",
+      "question": "Для чего используется HTTPS по сравнению с HTTP?",
+      "options": [
+        { "text": "Для шифрования трафика между клиентом и сервером", "correct": true },
+        { "text": "Для ускорения загрузки страниц в любом случае", "correct": false },
+        { "text": "Для сжатия изображений на сервере", "correct": false },
+        { "text": "Для хранения файлов на клиенте", "correct": false }
+      ],
+      "explanation": "HTTPS добавляет шифрование TLS, защищая передаваемые данные."
+    },
+    {
+      "id": "javascript-1",
+      "topic": "JavaScript",
+      "question": "Какой оператор используется для строгого сравнения без приведения типов?",
+      "options": [
+        { "text": "===", "correct": true },
+        { "text": "==", "correct": false },
+        { "text": "=", "correct": false },
+        { "text": "!=", "correct": false }
+      ],
+      "explanation": "Оператор === сравнивает значение и тип без приведения типов."
+    },
+    {
+      "id": "javascript-2",
+      "topic": "JavaScript",
+      "question": "Какое ключевое слово объявляет переменную с блочной областью видимости?",
+      "options": [
+        { "text": "let", "correct": true },
+        { "text": "var", "correct": false },
+        { "text": "function", "correct": false },
+        { "text": "const", "correct": false }
+      ],
+      "explanation": "let имеет блочную область видимости; const тоже, но для констант."
+    },
+    {
+      "id": "javascript-3",
+      "topic": "JavaScript",
+      "question": "Что возвращает метод Array.prototype.map?",
+      "options": [
+        { "text": "Новый массив с результатами вызова функции", "correct": true },
+        { "text": "Первый подходящий элемент массива", "correct": false },
+        { "text": "Логическое значение true или false", "correct": false },
+        { "text": "Исходный массив без изменений", "correct": false }
+      ],
+      "explanation": "map создаёт новый массив, применяя функцию к каждому элементу."
+    },
+    {
+      "id": "git-1",
+      "topic": "Git",
+      "question": "Какая команда создаёт новый коммит из подготовленных изменений?",
+      "options": [
+        { "text": "git commit", "correct": true },
+        { "text": "git add", "correct": false },
+        { "text": "git push", "correct": false },
+        { "text": "git pull", "correct": false }
+      ],
+      "explanation": "git commit фиксирует проиндексированные изменения в репозитории."
+    },
+    {
+      "id": "git-2",
+      "topic": "Git",
+      "question": "Что делает команда git clone?",
+      "options": [
+        { "text": "Создаёт локальную копию удалённого репозитория", "correct": true },
+        { "text": "Удаляет локальный репозиторий", "correct": false },
+        { "text": "Создаёт новую ветку без истории", "correct": false },
+        { "text": "Отменяет последний коммит", "correct": false }
+      ],
+      "explanation": "git clone копирует удалённый репозиторий вместе с историей."
+    },
+    {
+      "id": "git-3",
+      "topic": "Git",
+      "question": "Какая команда показывает состояние рабочей директории и индекса?",
+      "options": [
+        { "text": "git status", "correct": true },
+        { "text": "git log", "correct": false },
+        { "text": "git diff", "correct": false },
+        { "text": "git branch", "correct": false }
+      ],
+      "explanation": "git status отображает изменённые, добавленные и неотслеживаемые файлы."
+    },
+    {
+      "id": "databases-1",
+      "topic": "Databases",
+      "question": "Что означает аббревиатура SQL?",
+      "options": [
+        { "text": "Structured Query Language", "correct": true },
+        { "text": "Simple Question Language", "correct": false },
+        { "text": "Sequential Query Logic", "correct": false },
+        { "text": "Standard Quality Layer", "correct": false }
+      ],
+      "explanation": "SQL — язык структурированных запросов для работы с реляционными БД."
+    },
+    {
+      "id": "databases-2",
+      "topic": "Databases",
+      "question": "Какой ключ однозначно идентифицирует строку в таблице?",
+      "options": [
+        { "text": "Первичный ключ", "correct": true },
+        { "text": "Внешний ключ", "correct": false },
+        { "text": "Индекс", "correct": false },
+        { "text": "Представление", "correct": false }
+      ],
+      "explanation": "Первичный ключ уникально идентифицирует каждую запись таблицы."
+    },
+    {
+      "id": "databases-3",
+      "topic": "Databases",
+      "question": "Какая команда SQL извлекает данные из таблицы?",
+      "options": [
+        { "text": "SELECT", "correct": true },
+        { "text": "INSERT", "correct": false },
+        { "text": "UPDATE", "correct": false },
+        { "text": "DELETE", "correct": false }
+      ],
+      "explanation": "SELECT используется для выборки данных из одной или нескольких таблиц."
+    }
+  ]
+}

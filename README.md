@@ -8,7 +8,7 @@
 
 Выполняется этап «На 4» — первая (свободная) версия приложения.
 
-Сейчас готовы **каркас и доменные модели**:
+Сейчас готовы **каркас, доменные модели и импорт демо-вопросов**:
 
 - Django-проект `config`;
 - Django-приложение `quiz`;
@@ -16,10 +16,12 @@
 - запуск Django и PostgreSQL через Docker Compose;
 - адаптивная главная страница;
 - модели `Topic`, `Question`, `AnswerOption`;
-- управление моделями в Django Admin с inline-валидацией вариантов.
+- управление моделями в Django Admin с inline-валидацией вариантов;
+- демонстрационные вопросы в `data/questions.json`;
+- транзакционная идемпотентная команда `seed_questions`.
 
-Импорт вопросов, прохождение теста и итоговый результат появятся на следующих
-этапах. Valkey в первую версию не добавляется.
+Прохождение теста и итоговый результат появятся на следующих этапах.
+Valkey в первую версию не добавляется.
 
 ## Стек
 
@@ -55,23 +57,31 @@
    docker compose up -d
    ```
 
-4. Примените миграции встроенных приложений Django:
+4. Примените миграции:
 
    ```sh
    docker compose exec web python manage.py migrate
    ```
 
-5. Откройте приложение:
+5. Импортируйте демонстрационные вопросы:
+
+   ```sh
+   docker compose exec web python manage.py seed_questions
+   ```
+
+6. Откройте приложение:
 
    <http://localhost:8000/>
 
 ## Проверка
 
 ```sh
+python3 .opencode/skills/webdev-quiz-questions/validate_questions.py data/questions.json
 docker compose config
 docker compose exec web python manage.py check --database default
 docker compose exec web python manage.py showmigrations
 docker compose exec web python manage.py makemigrations --check --dry-run
+docker compose exec web python manage.py seed_questions
 docker compose exec web python manage.py test quiz
 curl -I http://localhost:8000/
 ```
@@ -94,11 +104,14 @@ curl -I http://localhost:8000/
 │   ├── urls.py
 │   ├── asgi.py
 │   └── wsgi.py
+├── data/
+│   └── questions.json
 ├── quiz/
 │   ├── admin.py
 │   ├── apps.py
 │   ├── forms.py
 │   ├── models.py
+│   ├── management/commands/seed_questions.py
 │   ├── migrations/
 │   ├── tests/
 │   ├── urls.py
@@ -110,6 +123,40 @@ curl -I http://localhost:8000/
 ├── .opencode/skills/webdev-quiz-questions/
 └── docs/
 ```
+
+## Демонстрационные данные и импорт
+
+Демонстрационные вопросы находятся в `data/questions.json`:
+
+- 6 тем;
+- по 3 вопроса на тему;
+- всего 18 вопросов и 72 варианта ответа.
+
+Проверка файла:
+
+```sh
+python3 .opencode/skills/webdev-quiz-questions/validate_questions.py data/questions.json
+```
+
+Импорт в PostgreSQL:
+
+```sh
+docker compose exec web python manage.py seed_questions
+```
+
+Команда по умолчанию читает `data/questions.json`. Можно указать другой файл:
+
+```sh
+docker compose exec web python manage.py seed_questions --path /app/path/to/questions.json
+```
+
+Импорт:
+
+- выполняется в одной транзакции;
+- проверяет JSON до записи;
+- идемпотентен: повторный запуск обновляет данные, а не создаёт дубликаты;
+- не удаляет вопросы, которых нет в JSON;
+- заменяет варианты ответа у импортируемых вопросов.
 
 ## Модели и Django Admin
 
@@ -179,8 +226,8 @@ docker compose down -v
 ## Ограничения текущего этапа
 
 - Используется встроенный dev-сервер Django; для production нужен WSGI/ASGI-сервер.
-- Импорт JSON, прохождение теста, итоговый результат и история попыток не реализованы.
-- Есть тесты моделей и Django Admin; тесты прохождения теста появятся позже.
+- Прохождение теста, итоговый результат и история попыток не реализованы.
+- Есть тесты моделей, Django Admin и импорта; тесты прохождения теста появятся позже.
 
 ## Секреты
 
