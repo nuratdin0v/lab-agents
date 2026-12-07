@@ -1,40 +1,68 @@
 {% extends "quiz/base.html" %}
 
-{% block title %}Тренажёр по основам веб-разработки — этап 1{% endblock %}
+{% block title %}Тренажёр по основам веб-разработки — выбор темы{% endblock %}
 
 {% block content %}
-<section class="hero">
-  <div class="hero-copy">
-    <p class="eyebrow">Лабораторная работа · этап 1</p>
-    <h1>Тренажёр по основам веб-разработки</h1>
-    <p class="lead">
-      Каркас приложения запущен. Следующие шаги — темы, вопросы,
-      прохождение теста и итоговый результат.
-    </p>
+<section class="page-head">
+  <p class="eyebrow">Тренажёр по основам веб-разработки</p>
+  <h1>Выберите тему</h1>
+  <p class="lead">
+    Выберите тему и количество вопросов. Вопросы выбираются случайно,
+    без повторов в рамках одной попытки.
+  </p>
+</section>
 
-    <div class="status-row" aria-label="Состояние приложения">
-      <span class="status-pill status-pill--ok">Django настроен</span>
-      <span class="status-pill status-pill--ok">PostgreSQL подключён</span>
-      <span class="status-pill">Docker Compose</span>
+{% if active_quiz %}
+  <section class="active-quiz panel">
+    <div>
+      <p class="eyebrow">Незавершённый тест</p>
+      <h2>{{ active_quiz.topic_name }}</h2>
+      <p class="active-quiz__progress">
+        Вопрос {{ active_quiz.current_number }} из {{ active_quiz.total }}
+      </p>
     </div>
+    <a class="button button--primary" href="{% url 'quiz:question' %}">
+      Продолжить
+    </a>
+  </section>
+{% endif %}
 
-    <button class="button button--disabled" type="button" disabled>
-      Выбор темы появится на следующем этапе
-    </button>
-  </div>
+<section class="topic-grid" aria-label="Темы тестирования">
+  {% for card in topic_cards %}
+    <article class="topic-card panel">
+      <div class="topic-card__head">
+        <h2>{{ card.topic.name }}</h2>
+        <span class="status-pill status-pill--ok">
+          {{ card.active_question_count }} активных
+        </span>
+      </div>
 
-  <aside class="panel">
-    <h2>Что уже готово</h2>
-    <ul class="checklist">
-      <li>Django-проект <code>config</code></li>
-      <li>Приложение <code>quiz</code></li>
-      <li>Подключение к PostgreSQL</li>
-      <li>Адаптивная главная страница</li>
-    </ul>
-    <p class="panel-note">
-      Следующий этап: модели тем, вопросов и вариантов ответа,
-      миграции и Django Admin.
-    </p>
-  </aside>
+      {% if card.topic.description %}
+        <p class="topic-card__description">{{ card.topic.description }}</p>
+      {% endif %}
+
+      {% if card.available_counts %}
+        <form class="start-form" method="post" action="{% url 'quiz:start' %}">
+          {% csrf_token %}
+          <input type="hidden" name="topic" value="{{ card.topic.pk }}">
+          <label for="count-{{ card.topic.pk }}">Количество вопросов</label>
+          <div class="start-form__row">
+            <select id="count-{{ card.topic.pk }}" name="count" class="select">
+              {% for count in card.available_counts %}
+                <option value="{{ count }}">{{ count }}</option>
+              {% endfor %}
+            </select>
+            <button class="button button--primary" type="submit">Начать тест</button>
+          </div>
+        </form>
+      {% else %}
+        <p class="topic-card__unavailable">
+          Недостаточно активных вопросов для теста. Нужно минимум 5.
+        </p>
+      {% endif %}
+    </article>
+  {% empty %}
+    <p class="empty-state">Пока нет тем для тестирования.</p>
+  {% endfor %}
 </section>
 {% endblock %}

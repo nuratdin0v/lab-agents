@@ -1,5 +1,43 @@
+from django import forms
 from django.core.exceptions import ValidationError
 from django.forms.models import BaseInlineFormSet
+
+from .models import Topic
+
+QUESTION_COUNT_CHOICES = (5, 10, 20)
+
+
+class StartQuizForm(forms.Form):
+    topic = forms.ModelChoiceField(
+        queryset=Topic.objects.all(),
+        error_messages={
+            "required": "Выберите тему.",
+            "invalid_choice": "Тема не найдена.",
+        },
+    )
+    count = forms.TypedChoiceField(
+        choices=tuple((count, str(count)) for count in QUESTION_COUNT_CHOICES),
+        coerce=int,
+        error_messages={
+            "required": "Выберите количество вопросов.",
+            "invalid_choice": "Недопустимое количество вопросов.",
+        },
+    )
+
+    def clean(self):
+        cleaned_data = super().clean()
+        topic = cleaned_data.get("topic")
+        count = cleaned_data.get("count")
+
+        if topic is not None and count is not None:
+            active_count = topic.questions.filter(is_active=True).count()
+            if active_count < count:
+                self.add_error(
+                    "count",
+                    f"В теме доступно только {active_count} активных вопросов.",
+                )
+
+        return cleaned_data
 
 
 class BaseAnswerOptionInlineFormSet(BaseInlineFormSet):

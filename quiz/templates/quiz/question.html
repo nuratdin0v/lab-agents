@@ -1,0 +1,44 @@
+{% extends "quiz/base.html" %}
+
+{% block title %}Вопрос {{ current_number }} из {{ total }} — {{ topic_name }}{% endblock %}
+
+{% block content %}
+<section class="quiz-shell">
+  <div class="quiz-progress">
+    <div class="quiz-progress__meta">
+      <span>{{ topic_name }}</span>
+      <span>Вопрос {{ current_number }} из {{ total }}</span>
+    </div>
+    <div
+      class="progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="{{ total }}"
+      aria-valuenow="{{ current_number }}"
+    >
+      <span
+        class="progress__bar"
+        style="width: {% widthratio current_number total 100 %}%"
+      ></span>
+    </div>
+  </div>
+
+  <article class="question-card panel">
+    <p class="eyebrow">Вопрос {{ current_number }}</p>
+    <h1 class="question-title">{{ question.text }}</h1>
+
+    <div class="option-list" aria-label="Варианты ответа">
+      {% for option in options %}
+        <div class="option">
+          <span class="option__marker" aria-hidden="true"></span>
+          <span class="option__text">{{ option.text }}</span>
+        </div>
+      {% endfor %}
+    </div>
+
+    <p class="question-note">
+      Отправка ответа и переход к следующему вопросу появятся на следующем этапе.
+    </p>
+  </article>
+</section>
+{% endblock %}
